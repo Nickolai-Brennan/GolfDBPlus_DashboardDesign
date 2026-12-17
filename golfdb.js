@@ -16,6 +16,16 @@ const root=document.getElementById('golfdb-app');
 function render(){
  const shell=el('div','gdb-shell');const header=el('header','gdb-header');const logo=el('a','gdb-logo','GOLFDB+');logo.href='./main.html';const small=el('small','', 'DATA INTELLIGENCE');logo.append(small);header.append(logo);
  const nav=el('nav','gdb-nav');nav.setAttribute('aria-label','Main navigation');for(const [key,label] of pages){const a=el('a','',label);a.href=key==='main'?'./main.html':`./${key}.html`;if(key===current)a.setAttribute('aria-current','page');nav.append(a)}header.append(nav);shell.append(header);
+ // Keep the identity strip inside the sticky header so both rows scroll as one.
+ if(current==='player'){
+ const identity=el('div','gdb-player-identity');identity.setAttribute('aria-label','Selected player');
+ const portrait=el('div','gdb-player-portrait');const fallback=el('span','','—');portrait.append(fallback);
+ const info=el('div','gdb-player-info');const name=el('div','gdb-player-name','No player selected');const nation=el('div','gdb-player-nationality','Nationality unavailable');info.append(el('div','gdb-kicker','PLAYER PROFILE'),name,nation);identity.append(portrait,info);header.append(identity);
+ // The future player selector/API can dispatch this event with a verified identity.
+ function setPlayer(player){name.textContent=player?.name||'No player selected';nation.textContent=player?.nationality||'Nationality unavailable';portrait.replaceChildren(fallback);if(player?.headshotUrl){try{const url=new URL(player.headshotUrl,location.href);if(!['https:','http:'].includes(url.protocol))return;const img=el('img');img.alt=player.name?player.name+' headshot':'Player headshot';img.addEventListener('error',()=>{if(portrait.contains(img))portrait.replaceChildren(fallback)});portrait.replaceChildren(img);img.src=url.href}catch{ /* retain placeholder for invalid URL */ }}}
+ window.addEventListener('golfdb:player-selected',event=>setPlayer(event.detail));
+ }
+
  const main=el('main','gdb-wrap');const hero=el('section','gdb-hero');hero.append(el('div','gdb-kicker',data.kicker),el('h1','',data.title),el('p','',data.lead));main.append(hero);
  const toolbar=el('div','gdb-toolbar');const search=el('input');search.type='search';search.placeholder='Filter sections and definitions…';search.setAttribute('aria-label','Filter page sections');const count=el('span','gdb-notice',data.cards.length+' sections');toolbar.append(search,count);main.append(toolbar);
  const grid=el('div','gdb-stream');grid.setAttribute('aria-label','Continuous analytical sections');main.append(grid);
