@@ -12,3 +12,6 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}
 
 /* Player report: summary first, then stacked analytical workspaces. */
 .gdb-player-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule,#b8b4c4);padding:24px 0;gap:12px}.gdb-player-kpi{padding:12px;border-left:1px solid var(--rule,#b8b4c4)}.gdb-player-kpi strong{display:block;font-size:clamp(24px,4vw,56px);letter-spacing:-.06em;margin-top:12px}.gdb-result-tabs{display:flex;gap:8px;flex-wrap:wrap}.gdb-result-tabs button[aria-pressed=false]{background:transparent;color:var(--ink,#121116);border:1px solid var(--rule,#b8b4c4)}body[data-page=player] .gdb-chapter{grid-template-columns:minmax(0,1fr);gap:24px}body[data-page=player] .gdb-chapter-number{font-size:clamp(44px,6vw,88px)}body[data-page=player] .gdb-chapter-detail{min-width:0}body[data-page=player] .gdb-table{min-width:420px}@media(max-width:600px){.gdb-player-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Club-specific stacked comparison workspaces. */
+.gdb-swing-club{padding:28px 0;border-top:1px solid var(--rule,#b8b4c4)}.gdb-swing-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gdb-swing-chart{padding:16px;border:1px solid var(--rule,#b8b4c4);min-height:210px}@media(max-width:760px){.gdb-swing-charts{grid-template-columns:1fr}}
