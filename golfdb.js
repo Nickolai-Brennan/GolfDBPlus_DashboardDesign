@@ -1,3 +1,4 @@
+import {mountSwingWorkspace} from './swing-engine.js';
 // GolfDB+ standalone presentation layer. All data below is structural sample content,
 // not official PGA TOUR or GolfDB+ measurements. Replace via validated API adapters.
 const PAGE_DEFS = {
@@ -20,6 +21,7 @@ function renderPlayerChapter(detail,key){
  const metrics=labels=>table(['Metric','Value'],labels.map(x=>[x,'—']));
  const note=()=>el('p','gdb-notice','Awaiting verified player data and model versions.');
  if(key==='SWING MAP'){
+ mountSwingWorkspace(detail);
  const clubs=['OTT Driver','Wood','Long Iron','Mid Iron','Short Iron','Wedge'];
  detail.append(el('p','gdb-notice','Club labels require verified equipment or source classification. Distance-inferred groups must be labeled separately.'));
  for(const club of clubs){const section=el('section','gdb-swing-club');section.append(el('h3','',club));const charts=el('div','gdb-swing-charts');for(const label of ['Side profile / trajectory','Overhead / landing dispersion']){const chart=el('div','gdb-swing-chart');chart.append(el('div','gdb-kicker',label),el('div','gdb-empty','Awaiting selected-period and baseline coordinates'));charts.append(chart)}section.append(charts,table(['Metric','Selected period','Baseline','Change'],['Sample size','Shot distance (yd)','Ball speed (mph)','Clubhead speed (mph)','Smash factor','Spin (rpm)','Apex (ft)','Lateral dispersion (yd)','Carry (yd)'].map(x=>[x,'—','—','—'])));detail.append(section)}
