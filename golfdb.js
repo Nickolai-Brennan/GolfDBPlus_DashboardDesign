@@ -38,29 +38,41 @@ function renderPlayerChapter(detail,key){
  else if(key==='PHYSICAL'){detail.append(metrics(['Power','Accuracy','Long approach','Mid approach','Short approach','Around the green','Putting distance','Green reading','Putting 10–20 ft','Putting 3–10 ft','Scramble']),el('p','gdb-notice','Rating scale: 0–100. Formula and coverage required.'),note())}
  else if(key==='MENTAL IQ'){detail.append(metrics(['Composure','Bounce back','Under pressure','Get creative','Course management']),el('p','gdb-notice','Proposed performance proxy scale: −50 to +50. Requires validated definitions and sufficient samples.'),note())}
 }
-// Calendar proxy until verified PGA TOUR season boundaries are connected.
+// Official media guide tournament weeks (Monday starts), not tee-time dates.
+const schedule2026=[["01-12","Sony Open in Hawaii"],["01-19","The American Express"],["01-26","Farmers Insurance Open"],["02-02","WM Phoenix Open"],["02-09","AT&T Pebble Beach Pro-Am"],["02-16","The Genesis Invitational"],["02-23","Cognizant Classic"],["03-02","Arnold Palmer Invitational"],["03-02","Puerto Rico Open"],["03-09","THE PLAYERS Championship"],["03-16","Valspar Championship"],["03-23","Texas Children's Houston Open"],["03-30","Valero Texas Open"],["04-06","Masters Tournament"],["04-13","RBC Heritage"],["04-20","Zurich Classic of New Orleans"],["04-27","Cadillac Championship"],["05-04","Truist Championship"],["05-04","Myrtle Beach Classic"],["05-11","PGA Championship"],["05-18","THE CJ CUP Byron Nelson"],["05-25","Charles Schwab Challenge"],["06-01","the Memorial Tournament"],["06-08","RBC Canadian Open"],["06-15","U.S. Open"],["06-22","Travelers Championship"],["06-29","John Deere Classic"],["07-06","Genesis Scottish Open"],["07-06","ISCO Championship"],["07-13","The Open Championship"],["07-13","Corales Puntacana Championship"],["07-20","3M Open"],["07-27","Rocket Classic"],["08-03","Wyndham Championship"],["08-10","FedEx St. Jude Championship"],["08-17","BMW Championship"],["08-24","TOUR Championship"],["09-14","Biltmore Championship Asheville"],["09-21","Presidents Cup","Team event"],["09-28","Bank of Utah Championship"],["10-05","Baycurrent Classic"],["10-19","Butterfield Bermuda Championship"],["10-26","VidantaWorld Mexico Open"],["11-02","World Wide Technology Championship"],["11-09","Austin Championship"],["11-16","The RSM Classic"],["11-30","Hero World Challenge","Challenge Season"],["12-07","Grant Thornton Invitational","Challenge Season"],["12-14","PNC Championship","Challenge Season"]];
+const seasonStart=Date.UTC(2026,0,12),seasonEnd=Date.UTC(2026,10,23),nextStart=Date.UTC(2027,0,18);
+function mountSeasonStatus(header){
+ const button=el('button','gdb-season-status');button.type='button';const now=Date.now();
+ button.textContent=now<seasonStart?'PRESEASON':now<seasonEnd?'IN SEASON':now<nextStart?'OFF SEASON':'2027 · SEASON STARTED';
+ button.setAttribute('aria-label','Season status: '+button.textContent+'. Open season overview');
+ button.addEventListener('click',()=>{if(current==='main')document.querySelector('.gdb-season-header')?.scrollIntoView({block:'start'});else location.href='./main.html#season-overview'});header.append(button);
+}
 function mountSeasonHeader(main){
- const section=el('section','gdb-season-header');section.setAttribute('aria-label','Season overview');
- const top=el('div','gdb-season-top');const identity=el('div');const status=el('div','gdb-kicker');const year=el('h2','gdb-season-year');identity.append(status,year);
- const label=el('label','gdb-season-select','Select season');const picker=el('select');picker.setAttribute('aria-label','Select season');
- for(const y of [2026,2027]){const option=el('option','',String(y));option.value=String(y);picker.append(option)}
- label.append(picker);top.append(identity,label);
- const summary=el('div','gdb-season-summary');const elapsed=el('span');const remaining=el('strong');summary.append(elapsed,remaining);
- const bar=el('progress','gdb-season-progress');bar.max=100;bar.setAttribute('aria-label','Calendar season remaining');
- const note=el('p','gdb-notice','Calendar-year progress (UTC); official PGA TOUR schedule integration pending.');
- section.append(top,summary,bar,note);main.prepend(section);
+ const section=el('section','gdb-season-header');section.id='season-overview';section.setAttribute('aria-label','Season overview');
+ const top=el('div','gdb-season-top'),identity=el('div'),status=el('div','gdb-kicker'),year=el('h2','gdb-season-year');identity.append(status,year);
+ const label=el('label','gdb-season-select','Select season'),picker=el('select');picker.setAttribute('aria-label','Select season');
+ for(const y of [2026,2027]){const o=el('option','',String(y));o.value=String(y);picker.append(o)}label.append(picker);top.append(identity,label);
+ const summary=el('div','gdb-season-summary'),elapsed=el('span'),remaining=el('strong');summary.append(elapsed,remaining);
+ const bar=el('progress','gdb-season-progress');bar.max=100;bar.setAttribute('aria-label','Scheduled season time remaining');
+ const note=el('p','gdb-notice'),schedule=el('section','gdb-schedule');section.append(top,summary,bar,note,schedule);main.prepend(section);
  function update(){
-  const y=Number(picker.value),now=Date.now(),start=Date.UTC(y,0,1),end=Date.UTC(y+1,0,1);
-  const left=Math.max(0,Math.min(100,100*(end-now)/(end-start)));
-  status.textContent=now<start?'UPCOMING SEASON':now>=end?'COMPLETED CALENDAR SEASON':'CURRENT SEASON';
-  year.textContent=String(y);bar.value=left;remaining.textContent=left.toFixed(1)+'% remaining';elapsed.textContent=(100-left).toFixed(1)+'% elapsed';
-  document.body.dataset.season=String(y);window.dispatchEvent(new CustomEvent('golfdb:season-selected',{detail:{season:y,basis:'calendar-year-utc'}}));
+ const y=Number(picker.value),now=Date.now(),left=Math.max(0,Math.min(100,100*(seasonEnd-now)/(seasonEnd-seasonStart)));
+ year.textContent=String(y);status.textContent=y===2026?(now>=seasonEnd?'COMPLETED SEASON':now<seasonStart?'UPCOMING SEASON':'CURRENT SEASON'):(now<nextStart?'UPCOMING SEASON':'SEASON STARTED');
+ bar.hidden=y===2027&&now>=nextStart;bar.value=y===2026?left:100;remaining.textContent=y===2026?left.toFixed(1)+'% remaining':now<nextStart?'100% remaining':'Full season boundaries pending';elapsed.textContent=y===2026?(100-left).toFixed(1)+'% elapsed':'2027 opening week: Jan 18';
+ note.textContent=y===2026?'Scheduled time progress: Jan 12 – Nov 22, UTC. Challenge Season excluded.':'2027 begins with The American Express; full schedule integration pending.';
+ schedule.replaceChildren();if(y===2026){
+ const controls=el('div','gdb-season-top'),heading=el('h3','','2026 tournament schedule'),buttons=el('div','gdb-schedule-controls'),rail=el('div','gdb-schedule-rail');rail.tabIndex=0;rail.setAttribute('aria-label','2026 tournament weeks, horizontally scrollable');
+ for(const [label,dir] of [['Previous',-1],['Next',1]]){const btn=el('button','gdb-btn',label);btn.type='button';btn.addEventListener('click',()=>rail.scrollBy({left:dir*rail.clientWidth*.85,behavior:'smooth'}));buttons.append(btn)}controls.append(heading,buttons);
+ for(const [date,name,kind] of schedule2026){const start=Date.parse('2026-'+date+'T00:00:00Z'),end=start+7*86400000;const card=el('article','gdb-schedule-card');const phase=kind||(date>='09-14'?'FedExCup Fall':date>='08-10'?'Playoffs':'Regular season');card.append(el('div','gdb-kicker',phase),el('h4','',name),el('p','','Week of '+new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(start)),el('span','gdb-tag',now>=end?'Scheduled week ended':now>=start?'This week':'Upcoming'));rail.append(card)}
+ const source=el('a','gdb-tilelink','Official PGA TOUR schedule');source.href='https://www.pgatour.com/schedule';schedule.append(controls,rail,source);
+ }else{schedule.append(el('h3','','2027 opening event'),el('p','','The American Express · Week of January 18'))}
+ document.body.dataset.season=String(y);window.dispatchEvent(new CustomEvent('golfdb:season-selected',{detail:{season:y,basis:'official-scheduled-season-weeks'}}));
  }
- picker.value=new Date().getUTCFullYear()>=2027?'2027':'2026';picker.addEventListener('change',update);update();
+ picker.value=Date.now()>=nextStart?'2027':'2026';picker.addEventListener('change',update);update();
 }
 function render(){
  const shell=el('div','gdb-shell');const header=el('header','gdb-header');const logo=el('a','gdb-logo','GOLFDB+');logo.href='./main.html';const small=el('small','', 'DATA INTELLIGENCE');logo.append(small);header.append(logo);
- const nav=el('nav','gdb-nav');nav.setAttribute('aria-label','Main navigation');for(const [key,label] of pages){const a=el('a','',label);a.href=key==='main'?'./main.html':`./${key}.html`;if(key===current)a.setAttribute('aria-current','page');nav.append(a)}header.append(nav);shell.append(header);
+ const nav=el('nav','gdb-nav');nav.setAttribute('aria-label','Main navigation');for(const [key,label] of pages){const a=el('a','',label);a.href=key==='main'?'./main.html':`./${key}.html`;if(key===current)a.setAttribute('aria-current','page');nav.append(a)}header.append(nav);mountSeasonStatus(header);shell.append(header);
  // Keep the identity strip inside the sticky header so both rows scroll as one.
  if(current==='player'){
  const identity=el('div','gdb-player-identity');identity.setAttribute('aria-label','Selected player');
