@@ -16,7 +16,7 @@ def generate():
     seen = set()
     for kind, files, schema in [
         ("formulas", [p + ".json" for p in CATEGORIES], "formula.schema.json"),
-        ("metrics", ["tourcast-metrics.json"], "metric.schema.json"),
+        ("metrics", ["tourcast-metrics.json", "derived-metrics.json"], "metric.schema.json"),
     ]:
         folder = OUT / kind
         folder.mkdir(parents=True, exist_ok=True)
