@@ -1,0 +1,58 @@
+name: Resources documentation validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-docs.txt
+      - run: python scripts/test_formula_registry.py
+      - run: python scripts/build_resources_docs.py
+      - run: python scripts/check_registry_history.py
+      - if: github.event_name == 'pull_request'
+        run: python scripts/check_registry_history.py --base '${{ github.event.pull_request.base.sha }}'
+      - run: python scripts/validate_resource_links.py
+      - run: mkdocs build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: cp -a site dist/handbook
+      - run: python scripts/build_release_manifest.py
+      - run: python scripts/verify_release.py
+      - run: |
+          npm run preview -- --port 3000 --host 127.0.0.1 > /tmp/vite.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://localhost:3000/resources.html && break; sleep 1; done
+          npx playwright test tests/resources.spec.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resources-documentation
+          path: dist/
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+

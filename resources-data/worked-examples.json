@@ -1,0 +1,1110 @@
+{
+  "ALG-001": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      2,
+      3,
+      9
+    ],
+    "expression": "(c-b)/a",
+    "expected": 3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ALG-002": {
+    "args": [
+      "x1",
+      "w1",
+      "x2",
+      "w2"
+    ],
+    "values": [
+      90,
+      0.6,
+      80,
+      0.4
+    ],
+    "expression": "(x1*w1+x2*w2)/(w1+w2)",
+    "expected": 86,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ALG-003": {
+    "args": [
+      "old",
+      "current"
+    ],
+    "values": [
+      250,
+      260
+    ],
+    "expression": "100*(current-old)/old",
+    "expected": 4,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ALG-004": {
+    "args": [
+      "x",
+      "lo",
+      "hi"
+    ],
+    "values": [
+      280,
+      200,
+      300
+    ],
+    "expression": "100*(x-lo)/(hi-lo)",
+    "expected": 80,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ALG-005": {
+    "args": [
+      "x",
+      "b"
+    ],
+    "values": [
+      10000,
+      10
+    ],
+    "expression": "ln(x)/ln(b)",
+    "expected": 4,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ALG-006": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      -5,
+      20,
+      0
+    ],
+    "expression": "(-b-sqrt(b*b-4*a*c))/(2*a)",
+    "expected": 4,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ALG-007": {
+    "args": [
+      "v",
+      "r",
+      "n"
+    ],
+    "values": [
+      1000,
+      0.1,
+      2
+    ],
+    "expression": "v*pow(1+r,n)",
+    "expected": 1210,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ALG-008": {
+    "args": [
+      "a",
+      "b"
+    ],
+    "values": [
+      12,
+      4
+    ],
+    "expression": "a/b",
+    "expected": 3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-001": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      68,
+      70,
+      72
+    ],
+    "expression": "(a+b+c)/3",
+    "expected": 70,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-002": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      240,
+      250,
+      300
+    ],
+    "expression": "a+b+c-min(a,b,c)-max(a,b,c)",
+    "expected": 250,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-003": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      68,
+      70,
+      72
+    ],
+    "expression": "((a-b)*(a-b)+(a-c)*(a-c)+(b-c)*(b-c))/6",
+    "expected": 4,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-004": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      68,
+      70,
+      72
+    ],
+    "expression": "sqrt(((a-b)*(a-b)+(a-c)*(a-c)+(b-c)*(b-c))/6)",
+    "expected": 2,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-005": {
+    "args": [
+      "x0",
+      "x1",
+      "f"
+    ],
+    "values": [
+      140,
+      160,
+      0.25
+    ],
+    "expression": "x0+f*(x1-x0)",
+    "expected": 145,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-006": {
+    "args": [
+      "q75",
+      "q25"
+    ],
+    "values": [
+      145,
+      115
+    ],
+    "expression": "q75-q25",
+    "expected": 30,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-007": {
+    "args": [
+      "x",
+      "mu",
+      "sd"
+    ],
+    "values": [
+      290,
+      270,
+      10
+    ],
+    "expression": "(x-mu)/sd",
+    "expected": 2,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-008": {
+    "args": [
+      "cross",
+      "ssx",
+      "ssy"
+    ],
+    "values": [
+      4,
+      2,
+      8
+    ],
+    "expression": "cross/sqrt(ssx*ssy)",
+    "expected": 1,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-009": {
+    "args": [
+      "sd",
+      "n"
+    ],
+    "values": [
+      10,
+      100
+    ],
+    "expression": "sd/sqrt(n)",
+    "expected": 1,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-010": {
+    "args": [
+      "mu",
+      "t",
+      "sd",
+      "n"
+    ],
+    "values": [
+      250,
+      2.0639,
+      10,
+      25
+    ],
+    "expression": "mu-t*sd/sqrt(n)",
+    "expected": 245.8722,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-011": {
+    "args": [
+      "sd",
+      "mu"
+    ],
+    "values": [
+      10,
+      250
+    ],
+    "expression": "sd/abs(mu)",
+    "expected": 0.04,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-012": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      10,
+      0,
+      50
+    ],
+    "expression": "a+b+c-min(a,b,c)-max(a,b,c)",
+    "expected": 10,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-013": {
+    "args": [
+      "cross",
+      "n"
+    ],
+    "values": [
+      4,
+      3
+    ],
+    "expression": "cross/(n-1)",
+    "expected": 2,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "STAT-014": {
+    "args": [
+      "p",
+      "z",
+      "n"
+    ],
+    "values": [
+      0.5,
+      1.96,
+      100
+    ],
+    "expression": "(p+z*z/(2*n)-z*sqrt(p*(1-p)/n+z*z/(4*n*n)))/(1+z*z/n)",
+    "expected": 0.4038298286,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "PROB-001": {
+    "args": [
+      "joint",
+      "condition"
+    ],
+    "values": [
+      0.12,
+      0.4
+    ],
+    "expression": "joint/condition",
+    "expected": 0.3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "PROB-002": {
+    "args": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "values": [
+      0.3,
+      0.6,
+      0.1
+    ],
+    "expression": "-p1+p3",
+    "expected": -0.2,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "PROB-003": {
+    "args": [
+      "prior",
+      "likelihood",
+      "evidence"
+    ],
+    "values": [
+      0.2,
+      0.8,
+      0.4
+    ],
+    "expression": "prior*likelihood/evidence",
+    "expected": 0.4,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "PROB-004": {
+    "args": [
+      "p"
+    ],
+    "values": [
+      0.5
+    ],
+    "expression": "3*p*p*(1-p)",
+    "expected": 0.375,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "PROB-005": {
+    "args": [
+      "p"
+    ],
+    "values": [
+      0.7
+    ],
+    "expression": "1-p",
+    "expected": 0.3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "PROB-006": {
+    "args": [
+      "p",
+      "q"
+    ],
+    "values": [
+      0.5,
+      0.5
+    ],
+    "expression": "p*q",
+    "expected": 0.25,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-001": {
+    "args": [
+      "a",
+      "b",
+      "t"
+    ],
+    "values": [
+      20,
+      2,
+      3
+    ],
+    "expression": "a+2*b*t",
+    "expected": 32,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-002": {
+    "args": [
+      "b"
+    ],
+    "values": [
+      2
+    ],
+    "expression": "2*b",
+    "expected": 4,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-003": {
+    "args": [
+      "a",
+      "b",
+      "t"
+    ],
+    "values": [
+      10,
+      2,
+      3
+    ],
+    "expression": "a*t+b*t*t/2",
+    "expected": 39,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-004": {
+    "args": [
+      "t"
+    ],
+    "values": [
+      3
+    ],
+    "expression": "4*(2*t+1)",
+    "expected": 28,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-005": {
+    "args": [
+      "a",
+      "b"
+    ],
+    "values": [
+      20,
+      -5
+    ],
+    "expression": "-a/(2*b)",
+    "expected": 2,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-006": {
+    "args": [
+      "vx",
+      "vy",
+      "vz",
+      "t"
+    ],
+    "values": [
+      3,
+      4,
+      0,
+      2
+    ],
+    "expression": "sqrt(vx*vx+vy*vy+vz*vz)*t",
+    "expected": 10,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-007": {
+    "args": [
+      "x"
+    ],
+    "values": [
+      3
+    ],
+    "expression": "2*x",
+    "expected": 6,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "CALC-008": {
+    "args": [
+      "v0",
+      "v1",
+      "dt"
+    ],
+    "values": [
+      10,
+      14,
+      2
+    ],
+    "expression": "(v0+v1)*dt/2",
+    "expected": 24,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "LA-001": {
+    "args": [
+      "dx",
+      "dy"
+    ],
+    "values": [
+      30,
+      40
+    ],
+    "expression": "sqrt(dx*dx+dy*dy)",
+    "expected": 50,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "LA-002": {
+    "args": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "values": [
+      3,
+      4,
+      1,
+      0
+    ],
+    "expression": "a*c+b*d",
+    "expected": 3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "LA-003": {
+    "args": [
+      "x",
+      "y",
+      "theta"
+    ],
+    "values": [
+      10,
+      0,
+      1.5707963267948966
+    ],
+    "expression": "x*sin(theta)+y*cos(theta)",
+    "expected": 10,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "LA-004": {
+    "args": [
+      "cross",
+      "n"
+    ],
+    "values": [
+      2,
+      2
+    ],
+    "expression": "cross/(n-1)",
+    "expected": 2,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "LA-005": {
+    "args": [
+      "x",
+      "y",
+      "z"
+    ],
+    "values": [
+      3,
+      4,
+      12
+    ],
+    "expression": "sqrt(x*x+y*y+z*z)",
+    "expected": 13,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "LA-006": {
+    "args": [
+      "dot",
+      "na",
+      "nb"
+    ],
+    "values": [
+      0,
+      1,
+      1
+    ],
+    "expression": "acos(dot/(na*nb))",
+    "expected": 1.5707963267948966,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-001": {
+    "args": [
+      "a",
+      "b",
+      "c"
+    ],
+    "values": [
+      68,
+      70,
+      69
+    ],
+    "expression": "(a+b+c)/3",
+    "expected": 69,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-002": {
+    "args": [
+      "s1",
+      "n1",
+      "s2",
+      "n2"
+    ],
+    "values": [
+      9,
+      10,
+      1,
+      2
+    ],
+    "expression": "(s1+s2)/(n1+n2)",
+    "expected": 0.8333333333333333,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-003": {
+    "args": [
+      "b0",
+      "b1",
+      "x"
+    ],
+    "values": [
+      75,
+      -0.02,
+      300
+    ],
+    "expression": "b0+b1*x",
+    "expected": 69,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-004": {
+    "args": [
+      "e1",
+      "e2"
+    ],
+    "values": [
+      -1,
+      2
+    ],
+    "expression": "sqrt((e1*e1+e2*e2)/2)",
+    "expected": 1.5811388300841898,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-005": {
+    "args": [
+      "e1",
+      "e2"
+    ],
+    "values": [
+      -1,
+      2
+    ],
+    "expression": "(abs(e1)+abs(e2))/2",
+    "expected": 1.5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-006": {
+    "args": [
+      "p",
+      "q"
+    ],
+    "values": [
+      0.8,
+      0.3
+    ],
+    "expression": "((p-1)*(p-1)+q*q)/2",
+    "expected": 0.065,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-007": {
+    "args": [
+      "covered",
+      "n"
+    ],
+    "values": [
+      80,
+      100
+    ],
+    "expression": "covered/n",
+    "expected": 0.8,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-008": {
+    "args": [
+      "prior",
+      "x",
+      "alpha"
+    ],
+    "values": [
+      70,
+      68,
+      0.5
+    ],
+    "expression": "alpha*x+(1-alpha)*prior",
+    "expected": 69,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-009": {
+    "args": [
+      "field",
+      "player"
+    ],
+    "values": [
+      72,
+      69
+    ],
+    "expression": "field-player",
+    "expected": 3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ANLY-010": {
+    "args": [
+      "e1",
+      "e2"
+    ],
+    "values": [
+      2,
+      -1
+    ],
+    "expression": "(e1+e2)/2",
+    "expected": 0.5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-001": {
+    "args": [
+      "hits",
+      "n"
+    ],
+    "values": [
+      10,
+      14
+    ],
+    "expression": "100*hits/n",
+    "expected": 71.42857142857143,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-002": {
+    "args": [
+      "hits",
+      "n"
+    ],
+    "values": [
+      12,
+      18
+    ],
+    "expression": "100*hits/n",
+    "expected": 66.66666666666667,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-003": {
+    "args": [
+      "hits",
+      "n"
+    ],
+    "values": [
+      4,
+      6
+    ],
+    "expression": "100*hits/n",
+    "expected": 66.66666666666667,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-008": {
+    "args": [
+      "hits",
+      "n"
+    ],
+    "values": [
+      5,
+      18
+    ],
+    "expression": "100*hits/n",
+    "expected": 27.77777777777778,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-010": {
+    "args": [
+      "hits",
+      "n"
+    ],
+    "values": [
+      8,
+      20
+    ],
+    "expression": "100*hits/n",
+    "expected": 40,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-004": {
+    "args": [
+      "total",
+      "n"
+    ],
+    "values": [
+      278,
+      4
+    ],
+    "expression": "total/n",
+    "expected": 69.5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-005": {
+    "args": [
+      "start",
+      "finish"
+    ],
+    "values": [
+      3.8,
+      2.5
+    ],
+    "expression": "start-1-finish",
+    "expected": 0.3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-006": {
+    "args": [
+      "ball",
+      "club"
+    ],
+    "values": [
+      180,
+      120
+    ],
+    "expression": "ball/club",
+    "expected": 1.5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-007": {
+    "args": [
+      "total",
+      "n"
+    ],
+    "values": [
+      60,
+      3
+    ],
+    "expression": "total/n",
+    "expected": 20,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GOLF-009": {
+    "args": [
+      "strokes",
+      "par"
+    ],
+    "values": [
+      72,
+      70
+    ],
+    "expression": "strokes-par",
+    "expected": 2,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-001": {
+    "args": [
+      "green",
+      "yellow",
+      "hazard"
+    ],
+    "values": [
+      3,
+      2,
+      1
+    ],
+    "expression": "2*green+.5*yellow-2*hazard",
+    "expected": 5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-002": {
+    "args": [
+      "a",
+      "b",
+      "w"
+    ],
+    "values": [
+      90,
+      80,
+      0.4
+    ],
+    "expression": "a*w+b*(1-w)",
+    "expected": 84,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-003": {
+    "args": [
+      "a",
+      "b",
+      "w"
+    ],
+    "values": [
+      0.7,
+      0.5,
+      0.6
+    ],
+    "expression": "100*(a*w+b*(1-w))",
+    "expected": 62,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-004": {
+    "args": [
+      "current",
+      "baseline"
+    ],
+    "values": [
+      260,
+      250
+    ],
+    "expression": "current-baseline",
+    "expected": 10,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-005": {
+    "args": [
+      "a",
+      "b",
+      "w"
+    ],
+    "values": [
+      0.9,
+      0.8,
+      0.5
+    ],
+    "expression": "100*(a*w+b*(1-w))",
+    "expected": 85,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-006": {
+    "args": [
+      "carry"
+    ],
+    "values": [
+      218
+    ],
+    "expression": "min(300,50*floor(carry/50))",
+    "expected": 200,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-007": {
+    "args": [
+      "p"
+    ],
+    "values": [
+      0.8
+    ],
+    "expression": "100*(p-.5)",
+    "expected": 30,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "GDB-008": {
+    "args": [
+      "competition",
+      "practice"
+    ],
+    "values": [
+      260,
+      255
+    ],
+    "expression": "competition-practice",
+    "expected": 5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ML-001": {
+    "args": [
+      "z"
+    ],
+    "values": [
+      0
+    ],
+    "expression": "1/(1+exp(-z))",
+    "expected": 0.5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ML-002": {
+    "args": [
+      "tp",
+      "fp"
+    ],
+    "values": [
+      8,
+      2
+    ],
+    "expression": "tp/(tp+fp)",
+    "expected": 0.8,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ML-003": {
+    "args": [
+      "tp",
+      "fn"
+    ],
+    "values": [
+      8,
+      4
+    ],
+    "expression": "tp/(tp+fn)",
+    "expected": 0.6666666666666666,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ML-004": {
+    "args": [
+      "p",
+      "r"
+    ],
+    "values": [
+      0.8,
+      0.6666666666666666
+    ],
+    "expression": "2*p*r/(p+r)",
+    "expected": 0.7272727272727273,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "ML-005": {
+    "args": [
+      "sse",
+      "sst"
+    ],
+    "values": [
+      20,
+      100
+    ],
+    "expression": "1-sse/sst",
+    "expected": 0.8,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "BASE-001": {
+    "args": [
+      "valid",
+      "eligible"
+    ],
+    "values": [
+      80,
+      100
+    ],
+    "expression": "valid/eligible",
+    "expected": 0.8,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "BASE-002": {
+    "args": [
+      "below",
+      "equal",
+      "n"
+    ],
+    "values": [
+      2,
+      2,
+      10
+    ],
+    "expression": "(below+.5*equal)/n",
+    "expected": 0.3,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "BASE-003": {
+    "args": [
+      "current",
+      "baseline"
+    ],
+    "values": [
+      260,
+      250
+    ],
+    "expression": "100*(current-baseline)/baseline",
+    "expected": 4,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "BASE-004": {
+    "args": [
+      "n1",
+      "m1",
+      "n2",
+      "m2"
+    ],
+    "values": [
+      10,
+      250,
+      20,
+      265
+    ],
+    "expression": "(n1*m1+n2*m2)/(n1+n2)",
+    "expected": 260,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  },
+  "BASE-005": {
+    "args": [
+      "p",
+      "q",
+      "r"
+    ],
+    "values": [
+      0.8,
+      0.5,
+      0.2
+    ],
+    "expression": "p+q+r",
+    "expected": 1.5,
+    "scope": "fixed worked example; not a general-purpose estimator"
+  }
+}

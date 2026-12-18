@@ -1,0 +1,282 @@
+[
+  {
+    "id": "ANLY-001",
+    "version": "1.0.0",
+    "title": "Rolling mean",
+    "formula": "MAₜ=Σⱼ₌₀ᵏ⁻¹xₜ₋ⱼ/k",
+    "definition": "Chronological window; avoid future data.",
+    "example": "Last three rounds 68,70,69: 69.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "a",
+        "b",
+        "c"
+      ],
+      "values": [
+        68,
+        70,
+        69
+      ],
+      "expression": "(a+b+c)/3",
+      "expected": 69,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-002",
+    "version": "1.0.0",
+    "title": "Weighted rate",
+    "formula": "Σsuccesses/Σeligible attempts",
+    "definition": "Never average percentages without denominator weights.",
+    "example": "9/10 and 1/2: 10/12=83.33%.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "s1",
+        "n1",
+        "s2",
+        "n2"
+      ],
+      "values": [
+        9,
+        10,
+        1,
+        2
+      ],
+      "expression": "(s1+s2)/(n1+n2)",
+      "expected": 0.8333333333333333,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-003",
+    "version": "1.0.0",
+    "title": "Linear regression",
+    "formula": "ŷ=β₀+β₁x; β₁=Cov(x,y)/Var(x)",
+    "definition": "Fit training data only; variance positive.",
+    "example": "Illustrative ŷ=75−.02x at x=300: 69.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "b0",
+        "b1",
+        "x"
+      ],
+      "values": [
+        75,
+        -0.02,
+        300
+      ],
+      "expression": "b0+b1*x",
+      "expected": 69,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-004",
+    "version": "1.0.0",
+    "title": "RMSE",
+    "formula": "√[Σ(y−ŷ)²/n]",
+    "definition": "Same units as target; held-out predictions.",
+    "example": "Errors −1,2: RMSE≈1.58.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "e1",
+        "e2"
+      ],
+      "values": [
+        -1,
+        2
+      ],
+      "expression": "sqrt((e1*e1+e2*e2)/2)",
+      "expected": 1.5811388300841898,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-005",
+    "version": "1.0.0",
+    "title": "MAE",
+    "formula": "Σ|y−ŷ|/n",
+    "definition": "Held-out paired observations.",
+    "example": "Errors −1,2: MAE=1.5.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "e1",
+        "e2"
+      ],
+      "values": [
+        -1,
+        2
+      ],
+      "expression": "(abs(e1)+abs(e2))/2",
+      "expected": 1.5,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-006",
+    "version": "1.0.0",
+    "title": "Brier score",
+    "formula": "Σ(p−y)²/n",
+    "definition": "Binary outcomes; p∈[0,1].",
+    "example": "Predictions .8,.3; outcomes 1,0: .065.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "p",
+        "q"
+      ],
+      "values": [
+        0.8,
+        0.3
+      ],
+      "expression": "((p-1)*(p-1)+q*q)/2",
+      "expected": 0.065,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-007",
+    "version": "1.0.0",
+    "title": "Interval coverage",
+    "formula": "Σ1[Lᵢ≤yᵢ≤Uᵢ]/n",
+    "definition": "Evaluate on independent outcomes.",
+    "example": "80 of 100 actual results inside interval: 80%.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "covered",
+        "n"
+      ],
+      "values": [
+        80,
+        100
+      ],
+      "expression": "covered/n",
+      "expected": 0.8,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-008",
+    "version": "1.0.0",
+    "title": "Exponential moving average",
+    "formula": "EMAₜ=αxₜ+(1−α)EMAₜ₋₁",
+    "definition": "0<α≤1; initialize explicitly.",
+    "example": "Prior 70, new 68, α=.5: 69.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "prior",
+        "x",
+        "alpha"
+      ],
+      "values": [
+        70,
+        68,
+        0.5
+      ],
+      "expression": "alpha*x+(1-alpha)*prior",
+      "expected": 69,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-009",
+    "version": "1.0.0",
+    "title": "Field-relative score",
+    "formula": "Δ=field mean−player score",
+    "definition": "Same round/course cohort.",
+    "example": "Field 72, player 69: +3 strokes.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "field",
+        "player"
+      ],
+      "values": [
+        72,
+        69
+      ],
+      "expression": "field-player",
+      "expected": 3,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  },
+  {
+    "id": "ANLY-010",
+    "version": "1.0.0",
+    "title": "Bias",
+    "formula": "mean(ŷ−y)",
+    "definition": "Signed prediction error.",
+    "example": "Errors +2,−1: +0.5.",
+    "model": 7,
+    "status": "educational",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ],
+    "workedExample": {
+      "args": [
+        "e1",
+        "e2"
+      ],
+      "values": [
+        2,
+        -1
+      ],
+      "expression": "(e1+e2)/2",
+      "expected": 0.5,
+      "scope": "fixed worked example; not a general-purpose estimator"
+    }
+  }
+]

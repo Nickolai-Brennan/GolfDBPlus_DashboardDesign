@@ -1,0 +1,807 @@
+[
+  {
+    "id": "ALG-001",
+    "title": "Linear equation",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "ALG-002",
+    "title": "Weighted mean",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "ALG-003",
+    "title": "Percentage change",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "ALG-004",
+    "title": "Min–max scaling",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "ALG-005",
+    "title": "Logarithm",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "ALG-006",
+    "title": "Quadratic",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "ALG-007",
+    "title": "Compound growth",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "ALG-008",
+    "title": "Ratio",
+    "category": "alg",
+    "models": [
+      "player-ratings",
+      "event-prestige"
+    ]
+  },
+  {
+    "id": "STAT-001",
+    "title": "Arithmetic mean",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-002",
+    "title": "Median",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-003",
+    "title": "Sample variance",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-004",
+    "title": "Standard deviation",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-005",
+    "title": "Percentile (linear interpolation)",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-006",
+    "title": "Interquartile range",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-007",
+    "title": "Z-score",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-008",
+    "title": "Pearson correlation",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-009",
+    "title": "Standard error",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-010",
+    "title": "Confidence interval",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-011",
+    "title": "Coefficient of variation",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-012",
+    "title": "Median absolute deviation",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-013",
+    "title": "Sample covariance",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "STAT-014",
+    "title": "Wilson interval",
+    "category": "stat",
+    "models": [
+      "swing-map",
+      "range",
+      "player-ratings"
+    ]
+  },
+  {
+    "id": "PROB-001",
+    "title": "Conditional probability",
+    "category": "prob",
+    "models": [
+      "event-forecast",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "PROB-002",
+    "title": "Expected value",
+    "category": "prob",
+    "models": [
+      "event-forecast",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "PROB-003",
+    "title": "Bayes theorem",
+    "category": "prob",
+    "models": [
+      "event-forecast",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "PROB-004",
+    "title": "Binomial probability",
+    "category": "prob",
+    "models": [
+      "event-forecast",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "PROB-005",
+    "title": "Complement",
+    "category": "prob",
+    "models": [
+      "event-forecast",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "PROB-006",
+    "title": "Independent joint probability",
+    "category": "prob",
+    "models": [
+      "event-forecast",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "CALC-001",
+    "title": "Derivative",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "CALC-002",
+    "title": "Second derivative",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "CALC-003",
+    "title": "Definite integral",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "CALC-004",
+    "title": "Chain rule",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "CALC-005",
+    "title": "Optimization",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "CALC-006",
+    "title": "Arc length",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "CALC-007",
+    "title": "Partial derivative",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "CALC-008",
+    "title": "Trapezoidal integration",
+    "category": "calc",
+    "models": [
+      "swing-map"
+    ]
+  },
+  {
+    "id": "LA-001",
+    "title": "Euclidean distance",
+    "category": "la",
+    "models": [
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "LA-002",
+    "title": "Dot product",
+    "category": "la",
+    "models": [
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "LA-003",
+    "title": "Rotation",
+    "category": "la",
+    "models": [
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "LA-004",
+    "title": "Covariance matrix",
+    "category": "la",
+    "models": [
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "LA-005",
+    "title": "Vector magnitude",
+    "category": "la",
+    "models": [
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "LA-006",
+    "title": "Angle between vectors",
+    "category": "la",
+    "models": [
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "ANLY-001",
+    "title": "Rolling mean",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-002",
+    "title": "Weighted rate",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-003",
+    "title": "Linear regression",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-004",
+    "title": "RMSE",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-005",
+    "title": "MAE",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-006",
+    "title": "Brier score",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-007",
+    "title": "Interval coverage",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-008",
+    "title": "Exponential moving average",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-009",
+    "title": "Field-relative score",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "ANLY-010",
+    "title": "Bias",
+    "category": "anly",
+    "models": [
+      "event-forecast",
+      "prospects"
+    ]
+  },
+  {
+    "id": "GOLF-001",
+    "title": "Fairways in regulation",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-002",
+    "title": "Greens in regulation",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-003",
+    "title": "Scrambling",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-004",
+    "title": "Scoring average",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-005",
+    "title": "Strokes gained",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-006",
+    "title": "Smash factor",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-007",
+    "title": "Proximity",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-008",
+    "title": "Birdie or better rate",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-009",
+    "title": "Score to par",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GOLF-010",
+    "title": "Putting make rate",
+    "category": "golf",
+    "models": [
+      "player-ratings",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-001",
+    "title": "Caddy Zone points",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-002",
+    "title": "Player rating (proposed)",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-003",
+    "title": "Course difficulty (proposed)",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-004",
+    "title": "Baseline deviation",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-005",
+    "title": "Event prestige (proposed)",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-006",
+    "title": "Range carry band",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-007",
+    "title": "Mental IQ proxy (proposed)",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "GDB-008",
+    "title": "Range-to-course delta",
+    "category": "gdb",
+    "models": [
+      "player-ratings",
+      "course-difficulty",
+      "event-prestige",
+      "range",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "ML-001",
+    "title": "Logistic probability",
+    "category": "ml",
+    "models": [
+      "prospects",
+      "event-forecast"
+    ]
+  },
+  {
+    "id": "ML-002",
+    "title": "Precision",
+    "category": "ml",
+    "models": [
+      "prospects",
+      "event-forecast"
+    ]
+  },
+  {
+    "id": "ML-003",
+    "title": "Recall",
+    "category": "ml",
+    "models": [
+      "prospects",
+      "event-forecast"
+    ]
+  },
+  {
+    "id": "ML-004",
+    "title": "F1 score",
+    "category": "ml",
+    "models": [
+      "prospects",
+      "event-forecast"
+    ]
+  },
+  {
+    "id": "ML-005",
+    "title": "R squared",
+    "category": "ml",
+    "models": [
+      "prospects",
+      "event-forecast"
+    ]
+  },
+  {
+    "id": "BASE-001",
+    "title": "Baseline sample coverage",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-002",
+    "title": "Baseline percentile rank",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-003",
+    "title": "Relative baseline change",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-004",
+    "title": "Pooled mean",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-005",
+    "title": "Expected putt makes",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-006",
+    "title": "Missing measurement rate",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-007",
+    "title": "Baseline standard error",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-008",
+    "title": "Standardized baseline deviation",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-009",
+    "title": "Baseline range width",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-010",
+    "title": "Observed to expected ratio",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  }
+]

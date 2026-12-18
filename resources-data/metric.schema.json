@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "version",
+      "title",
+      "definition",
+      "definitionType",
+      "field",
+      "type",
+      "grain",
+      "source",
+      "sourceAttribute",
+      "unit",
+      "unitStatus",
+      "nullable",
+      "eligibility",
+      "aggregation",
+      "usability",
+      "status",
+      "formulaIds"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(TC|SHT|HOL|RND|EVT|SSN|CAR)-[0-9]{3}$"
+      },
+      "version": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      },
+      "title": {
+        "type": "string"
+      },
+      "definition": {
+        "type": "string"
+      },
+      "definitionType": {
+        "type": "string"
+      },
+      "field": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "grain": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "sourceAttribute": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unitStatus": {
+        "type": "string"
+      },
+      "nullable": {
+        "type": "boolean"
+      },
+      "eligibility": {
+        "type": "string"
+      },
+      "aggregation": {
+        "type": "string"
+      },
+      "usability": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "formulaIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}
