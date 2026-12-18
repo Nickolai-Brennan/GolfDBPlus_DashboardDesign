@@ -92,7 +92,12 @@
     "BASE-002",
     "BASE-003",
     "BASE-004",
-    "BASE-005"
+    "BASE-005",
+    "BASE-006",
+    "BASE-007",
+    "BASE-008",
+    "BASE-009",
+    "BASE-010"
   ],
   "range": [
     "STAT-001",
@@ -121,7 +126,12 @@
     "BASE-002",
     "BASE-003",
     "BASE-004",
-    "BASE-005"
+    "BASE-005",
+    "BASE-006",
+    "BASE-007",
+    "BASE-008",
+    "BASE-009",
+    "BASE-010"
   ],
   "event-forecast": [
     "PROB-001",
@@ -181,7 +191,12 @@
     "BASE-002",
     "BASE-003",
     "BASE-004",
-    "BASE-005"
+    "BASE-005",
+    "BASE-006",
+    "BASE-007",
+    "BASE-008",
+    "BASE-009",
+    "BASE-010"
   ],
   "prospects": [
     "ANLY-001",
