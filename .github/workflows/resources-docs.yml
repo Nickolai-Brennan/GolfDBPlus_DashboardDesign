@@ -1,9 +1,8 @@
 name: Resources documentation validation
 on:
   push:
-    paths: ['resources*.js','resources.html','resources.css','tests/**','package.json','docs/**','resources-data/**','scripts/**','mkdocs.yml','requirements-docs.txt','.github/workflows/resources-docs.yml']
   pull_request:
-    paths: ['resources*.js','resources.html','resources.css','tests/**','package.json','docs/**','resources-data/**','scripts/**','mkdocs.yml','requirements-docs.txt','.github/workflows/resources-docs.yml']
+  workflow_dispatch:
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -20,6 +19,7 @@ jobs:
       - run: python scripts/check_registry_history.py
       - if: github.event_name == 'pull_request'
         run: python scripts/check_registry_history.py --base '${{ github.event.pull_request.base.sha }}'
+      - run: python scripts/validate_resource_links.py
       - run: mkdocs build
       - uses: actions/setup-node@v4
         with:
@@ -27,11 +27,31 @@ jobs:
       - run: npm install --no-save @playwright/test
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - run: cp -a site dist/handbook
+      - run: python scripts/build_release_manifest.py
       - run: |
-          npm run dev > /tmp/vite.log 2>&1 &
+          npm run preview -- --port 3000 --host 127.0.0.1 > /tmp/vite.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://localhost:3000/resources.html && break; sleep 1; done
           npx playwright test tests/resources.spec.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: resources-documentation
-          path: site/
+          path: dist/
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
