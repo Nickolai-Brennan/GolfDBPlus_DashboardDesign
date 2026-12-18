@@ -19,6 +19,11 @@ const WRAPPER_META_FILES = new Set([
 const SKIP_DIRS = new Set([
   'node_modules',
   'dist',
+  'site',
+  'docs',
+  'tests',
+  'scripts',
+  'resources-data',
   'build',
   '.git',
   '.aistudio',
