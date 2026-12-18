@@ -49,6 +49,15 @@ function mountSeasonStatus(header){
  button.setAttribute('aria-label','Season status: '+button.textContent+'. Open season overview');
  button.addEventListener('click',()=>{if(current==='main')document.querySelector('.gdb-season-header')?.scrollIntoView({block:'start'});else location.href='./main.html#season-overview'});header.append(button);
 }
+// Off-season roadmap: planned work, not evidence of completed operations.
+function mountOffseasonRoadmap(main){
+ const now=Date.now();if(now<seasonEnd||now>=nextStart)return;
+ const section=el('section','gdb-offseason');section.setAttribute('aria-label','Off-season operations');
+ section.append(el('div','gdb-kicker','OFF SEASON / 2026 → 2027'),el('h2','gdb-section-title','Off-season operations'),el('p','gdb-notice','Proposed workflow. Completion requires validated evidence; research may run in parallel.'));
+ const list=el('ol','gdb-offseason-list');
+ for(const [name,description] of [["Season closeout","Reconcile shot, hole, round and event results; freeze 2026 snapshot."],["Prediction evaluation","Compare frozen forecasts to outcomes; measure calibration, error and interval coverage."],["Statistical analysis","Audit player, course, event and shot statistics."],["Baseline updates","Recalculate distributions, sample coverage and versioned baselines."],["Model development","Recalibrate and validate on untouched holdouts."],["Annual report","Publish 2026 results and model evaluation with source versions."],["Research and acquisition","Identify sources and collect authorized historical and preseason data."],["Ingestion and normalization","Preserve raw data, reconcile IDs, units and duplicates; validate coverage."],["2027 preparation","Freeze preseason ratings, projections and schedule references."],["Production readiness","Validate pipelines, APIs, dashboard and scheduled jobs."]]){const item=el('li','gdb-schedule-card');item.append(el('h4','',name),el('p','',description),el('span','gdb-tag','Planned'));list.append(item)}
+ section.append(list);main.querySelector('.gdb-season-header')?.after(section);
+}
 function mountSeasonHeader(main){
  const section=el('section','gdb-season-header');section.id='season-overview';section.setAttribute('aria-label','Season overview');
  const top=el('div','gdb-season-top'),identity=el('div'),status=el('div','gdb-kicker'),year=el('h2','gdb-season-year');identity.append(status,year);
@@ -85,7 +94,7 @@ function render(){
  window.addEventListener('golfdb:player-selected',event=>setPlayer(event.detail));
  }
 
- const main=el('main','gdb-wrap');const hero=el('section','gdb-hero');hero.append(el('div','gdb-kicker',data.kicker),el('h1','',data.title),el('p','',data.lead));main.append(hero);if(current==='main')mountSeasonHeader(main);
+ const main=el('main','gdb-wrap');const hero=el('section','gdb-hero');hero.append(el('div','gdb-kicker',data.kicker),el('h1','',data.title),el('p','',data.lead));main.append(hero);if(current==='main'){mountSeasonHeader(main);mountOffseasonRoadmap(main);}
  if(current==='player'){
  const strip=el('section','gdb-player-kpis');const fields=[['Age','age'],['Pro status','proStatus'],['OWGR','owgr'],['Overall rating','overallRating']];const values={};for(const [label,key] of fields){const item=el('div','gdb-player-kpi');const value=el('strong','','—');values[key]=value;item.append(el('div','gdb-kicker',label),value);strip.append(item)}hero.replaceWith(strip);
  window.addEventListener('golfdb:player-selected',event=>{for(const [,key] of fields)values[key].textContent=event.detail?.[key]??'—'});
