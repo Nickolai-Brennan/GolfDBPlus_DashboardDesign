@@ -38,6 +38,26 @@ function renderPlayerChapter(detail,key){
  else if(key==='PHYSICAL'){detail.append(metrics(['Power','Accuracy','Long approach','Mid approach','Short approach','Around the green','Putting distance','Green reading','Putting 10–20 ft','Putting 3–10 ft','Scramble']),el('p','gdb-notice','Rating scale: 0–100. Formula and coverage required.'),note())}
  else if(key==='MENTAL IQ'){detail.append(metrics(['Composure','Bounce back','Under pressure','Get creative','Course management']),el('p','gdb-notice','Proposed performance proxy scale: −50 to +50. Requires validated definitions and sufficient samples.'),note())}
 }
+// Calendar proxy until verified PGA TOUR season boundaries are connected.
+function mountSeasonHeader(main){
+ const section=el('section','gdb-season-header');section.setAttribute('aria-label','Season overview');
+ const top=el('div','gdb-season-top');const identity=el('div');const status=el('div','gdb-kicker');const year=el('h2','gdb-season-year');identity.append(status,year);
+ const label=el('label','gdb-season-select','Select season');const picker=el('select');picker.setAttribute('aria-label','Select season');
+ for(const y of [2026,2027]){const option=el('option','',String(y));option.value=String(y);picker.append(option)}
+ label.append(picker);top.append(identity,label);
+ const summary=el('div','gdb-season-summary');const elapsed=el('span');const remaining=el('strong');summary.append(elapsed,remaining);
+ const bar=el('progress','gdb-season-progress');bar.max=100;bar.setAttribute('aria-label','Calendar season remaining');
+ const note=el('p','gdb-notice','Calendar-year progress (UTC); official PGA TOUR schedule integration pending.');
+ section.append(top,summary,bar,note);main.prepend(section);
+ function update(){
+  const y=Number(picker.value),now=Date.now(),start=Date.UTC(y,0,1),end=Date.UTC(y+1,0,1);
+  const left=Math.max(0,Math.min(100,100*(end-now)/(end-start)));
+  status.textContent=now<start?'UPCOMING SEASON':now>=end?'COMPLETED CALENDAR SEASON':'CURRENT SEASON';
+  year.textContent=String(y);bar.value=left;remaining.textContent=left.toFixed(1)+'% remaining';elapsed.textContent=(100-left).toFixed(1)+'% elapsed';
+  document.body.dataset.season=String(y);window.dispatchEvent(new CustomEvent('golfdb:season-selected',{detail:{season:y,basis:'calendar-year-utc'}}));
+ }
+ picker.value=new Date().getUTCFullYear()>=2027?'2027':'2026';picker.addEventListener('change',update);update();
+}
 function render(){
  const shell=el('div','gdb-shell');const header=el('header','gdb-header');const logo=el('a','gdb-logo','GOLFDB+');logo.href='./main.html';const small=el('small','', 'DATA INTELLIGENCE');logo.append(small);header.append(logo);
  const nav=el('nav','gdb-nav');nav.setAttribute('aria-label','Main navigation');for(const [key,label] of pages){const a=el('a','',label);a.href=key==='main'?'./main.html':`./${key}.html`;if(key===current)a.setAttribute('aria-current','page');nav.append(a)}header.append(nav);shell.append(header);
@@ -51,7 +71,7 @@ function render(){
  window.addEventListener('golfdb:player-selected',event=>setPlayer(event.detail));
  }
 
- const main=el('main','gdb-wrap');const hero=el('section','gdb-hero');hero.append(el('div','gdb-kicker',data.kicker),el('h1','',data.title),el('p','',data.lead));main.append(hero);
+ const main=el('main','gdb-wrap');const hero=el('section','gdb-hero');hero.append(el('div','gdb-kicker',data.kicker),el('h1','',data.title),el('p','',data.lead));main.append(hero);if(current==='main')mountSeasonHeader(main);
  if(current==='player'){
  const strip=el('section','gdb-player-kpis');const fields=[['Age','age'],['Pro status','proStatus'],['OWGR','owgr'],['Overall rating','overallRating']];const values={};for(const [label,key] of fields){const item=el('div','gdb-player-kpi');const value=el('strong','','—');values[key]=value;item.append(el('div','gdb-kicker',label),value);strip.append(item)}hero.replaceWith(strip);
  window.addEventListener('golfdb:player-selected',event=>{for(const [,key] of fields)values[key].textContent=event.detail?.[key]??'—'});
