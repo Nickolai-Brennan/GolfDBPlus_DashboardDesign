@@ -753,5 +753,55 @@
       "swing-map",
       "caddy-zone"
     ]
+  },
+  {
+    "id": "BASE-006",
+    "title": "Missing measurement rate",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-007",
+    "title": "Baseline standard error",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-008",
+    "title": "Standardized baseline deviation",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-009",
+    "title": "Baseline range width",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
+  },
+  {
+    "id": "BASE-010",
+    "title": "Observed to expected ratio",
+    "category": "base",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ]
   }
 ]
