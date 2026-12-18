@@ -1,0 +1,22 @@
+name: Resources documentation validation
+on:
+  push:
+    paths: ['docs/**','resources-data/**','scripts/**','mkdocs.yml','requirements-docs.txt','.github/workflows/resources-docs.yml']
+  pull_request:
+    paths: ['docs/**','resources-data/**','scripts/**','mkdocs.yml','requirements-docs.txt','.github/workflows/resources-docs.yml']
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-docs.txt
+      - run: python scripts/test_formula_registry.py
+      - run: python scripts/build_resources_docs.py
+      - run: mkdocs build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resources-documentation
+          path: site/
