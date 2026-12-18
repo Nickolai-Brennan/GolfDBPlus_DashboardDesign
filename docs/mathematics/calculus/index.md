@@ -23,3 +23,12 @@ Partial derivatives hold other inputs fixed. The gradient of an elevation surfac
 Derive velocity and acceleration for a quadratic position function. Explain why unverified TOURCAST trajectory coefficients cannot be interpreted as physical height.
 
 Related formulas: CALC-001 through CALC-008. [OpenStax](https://openstax.org/subjects/math).
+
+## Numerical differentiation and integration
+Central difference approximates f'(x) by (f(x+h)-f(x-h))/(2h). Smaller h reduces truncation error but can amplify measurement noise. Trapezoidal integration approximates area by interval width times mean endpoint value.
+
+## Gradients and constrained optimization
+For z(x,y)=.02x+.01y in consistent length units, the gradient is (.02,.01). Its norm is about .02236, or 2.236% slope. This planar example is synthetic, not a measured green. Optimize landing targets only inside verified playable regions.
+
+## Implementation exercise
+Python: `(10+14)*2/2`. SQL: `SELECT (10+14)*2/2.0;`. Both give 24 m for a two-second interval with endpoint speeds 10 and 14 m/s and linear speed interpolation.
