@@ -1,0 +1,42 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "version",
+      "title",
+      "formula",
+      "definition",
+      "example",
+      "status",
+      "models",
+      "workedExample"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Z]+-[0-9]{3}$"
+      },
+      "version": {
+        "type": "string"
+      },
+      "models": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "workedExample": {
+        "type": "object",
+        "required": [
+          "args",
+          "values",
+          "expression",
+          "expected",
+          "scope"
+        ]
+      }
+    }
+  }
+}
