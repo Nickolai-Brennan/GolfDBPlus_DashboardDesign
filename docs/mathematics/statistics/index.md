@@ -21,3 +21,12 @@ Standard error s/sqrt(n) assumes independent observations. Confidence intervals 
 Compare two golfers with equal mean carry but different SD. Explain why missing radar records can bias that comparison.
 
 Related formulas: STAT-001 through STAT-014. [NIST handbook](https://www.itl.nist.gov/div898/handbook/).
+
+## Distributions and inference
+A Bernoulli variable represents a single eligible make/miss. Its variance is p(1-p). A binomial count assumes independent trials with common p; heterogeneous putt distances violate this assumption.
+
+## Regression and uncertainty
+Least squares minimizes squared residuals. Inspect residuals, leverage and out-of-sample error. For repeated shots use clustered resampling at player or event level. A confidence interval for a mean differs from a prediction interval for a future shot.
+
+## Implementation exercise
+Python: `statistics.stdev([68,70,72])` after importing statistics. SQL: `SELECT stddev_samp(x) FROM (VALUES (68),(70),(72)) t(x);`. Both return 2. Report sample size alongside dispersion.
