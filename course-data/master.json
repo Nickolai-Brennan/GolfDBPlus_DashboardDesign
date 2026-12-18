@@ -1,0 +1,511 @@
+{
+  "source": "2025 course setup workbook",
+  "season": 2025,
+  "records": [
+    {
+      "course_id": "656",
+      "name": "Course 656",
+      "events": 1,
+      "event_names": [
+        "The Sentry"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "6",
+      "name": "Course 6",
+      "events": 1,
+      "event_names": [
+        "Sony Open in Hawaii"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "704",
+      "name": "Course 704",
+      "events": 1,
+      "event_names": [
+        "The American Express"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "233",
+      "name": "Course 233",
+      "events": 1,
+      "event_names": [
+        "The American Express"
+      ],
+      "setup_count": 54
+    },
+    {
+      "course_id": "202",
+      "name": "Course 202",
+      "events": 1,
+      "event_names": [
+        "The American Express"
+      ],
+      "setup_count": 54
+    },
+    {
+      "course_id": "4",
+      "name": "Course 4",
+      "events": 1,
+      "event_names": [
+        "Farmers Insurance Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "104",
+      "name": "Course 104",
+      "events": 1,
+      "event_names": [
+        "Farmers Insurance Open"
+      ],
+      "setup_count": 36
+    },
+    {
+      "course_id": "5",
+      "name": "Course 5",
+      "events": 1,
+      "event_names": [
+        "AT&T Pebble Beach Pro-Am"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "205",
+      "name": "Course 205",
+      "events": 1,
+      "event_names": [
+        "AT&T Pebble Beach Pro-Am"
+      ],
+      "setup_count": 36
+    },
+    {
+      "course_id": "510",
+      "name": "Course 510",
+      "events": 1,
+      "event_names": [
+        "WM Phoenix Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "939",
+      "name": "Course 939",
+      "events": 1,
+      "event_names": [
+        "The Genesis Invitational"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "978",
+      "name": "Course 978",
+      "events": 1,
+      "event_names": [
+        "Mexico Open at VidantaWorld"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "928",
+      "name": "Course 928",
+      "events": 1,
+      "event_names": [
+        "Cognizant Classic in The Palm Beaches"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "9",
+      "name": "Course 9",
+      "events": 1,
+      "event_names": [
+        "Arnold Palmer Invitational presented by Mastercard"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "940",
+      "name": "Course 940",
+      "events": 1,
+      "event_names": [
+        "Puerto Rico Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "11",
+      "name": "Course 11",
+      "events": 1,
+      "event_names": [
+        "THE PLAYERS Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "665",
+      "name": "Course 665",
+      "events": 1,
+      "event_names": [
+        "Valspar Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "897",
+      "name": "Course 897",
+      "events": 1,
+      "event_names": [
+        "Texas Children's Houston Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "770",
+      "name": "Course 770",
+      "events": 1,
+      "event_names": [
+        "Valero Texas Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "14",
+      "name": "Course 14",
+      "events": 1,
+      "event_names": [
+        "Masters Tournament"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "12",
+      "name": "Course 12",
+      "events": 1,
+      "event_names": [
+        "RBC Heritage"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "244",
+      "name": "Course 244",
+      "events": 1,
+      "event_names": [
+        "Corales Puntacana Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "714",
+      "name": "Course 714",
+      "events": 1,
+      "event_names": [
+        "Zurich Classic of New Orleans"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "921",
+      "name": "Course 921",
+      "events": 1,
+      "event_names": [
+        "THE CJ CUP Byron Nelson"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "379",
+      "name": "Course 379",
+      "events": 1,
+      "event_names": [
+        "Truist Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "925",
+      "name": "Course 925",
+      "events": 1,
+      "event_names": [
+        "ONEflight Myrtle Beach Classic"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "241",
+      "name": "Course 241",
+      "events": 1,
+      "event_names": [
+        "PGA Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "21",
+      "name": "Course 21",
+      "events": 1,
+      "event_names": [
+        "Charles Schwab Challenge"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "23",
+      "name": "Course 23",
+      "events": 1,
+      "event_names": [
+        "the Memorial Tournament presented by Workday"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "935",
+      "name": "Course 935",
+      "events": 1,
+      "event_names": [
+        "RBC Canadian Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "608",
+      "name": "Course 608",
+      "events": 1,
+      "event_names": [
+        "U.S. Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "503",
+      "name": "Course 503",
+      "events": 1,
+      "event_names": [
+        "Travelers Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "876",
+      "name": "Course 876",
+      "events": 1,
+      "event_names": [
+        "Rocket Classic"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "669",
+      "name": "Course 669",
+      "events": 1,
+      "event_names": [
+        "John Deere Classic"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "977",
+      "name": "Course 977",
+      "events": 1,
+      "event_names": [
+        "Genesis Scottish Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "934",
+      "name": "Course 934",
+      "events": 1,
+      "event_names": [
+        "ISCO Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "885",
+      "name": "Course 885",
+      "events": 1,
+      "event_names": [
+        "The Open Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "931",
+      "name": "Course 931",
+      "events": 1,
+      "event_names": [
+        "Barracuda Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "883",
+      "name": "Course 883",
+      "events": 1,
+      "event_names": [
+        "3M Open"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "752",
+      "name": "Course 752",
+      "events": 1,
+      "event_names": [
+        "Wyndham Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "513",
+      "name": "Course 513",
+      "events": 1,
+      "event_names": [
+        "FedEx St. Jude Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "882",
+      "name": "Course 882",
+      "events": 1,
+      "event_names": [
+        "BMW Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "688",
+      "name": "Course 688",
+      "events": 1,
+      "event_names": [
+        "TOUR Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "926",
+      "name": "Course 926",
+      "events": 1,
+      "event_names": [
+        "Procore Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "689",
+      "name": "Course 689",
+      "events": 1,
+      "event_names": [
+        "Ryder Cup"
+      ],
+      "setup_count": 90
+    },
+    {
+      "course_id": "746",
+      "name": "Course 746",
+      "events": 1,
+      "event_names": [
+        "Sanderson Farms Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "936",
+      "name": "Course 936",
+      "events": 1,
+      "event_names": [
+        "Baycurrent Classic"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "930",
+      "name": "Course 930",
+      "events": 1,
+      "event_names": [
+        "Bank of Utah Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "919",
+      "name": "Course 919",
+      "events": 1,
+      "event_names": [
+        "World Wide Technology Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "765",
+      "name": "Course 765",
+      "events": 1,
+      "event_names": [
+        "Butterfield Bermuda Championship"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "776",
+      "name": "Course 776",
+      "events": 1,
+      "event_names": [
+        "The RSM Classic"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "889",
+      "name": "Course 889",
+      "events": 1,
+      "event_names": [
+        "The RSM Classic"
+      ],
+      "setup_count": 36
+    },
+    {
+      "course_id": "232",
+      "name": "Course 232",
+      "events": 1,
+      "event_names": [
+        "Hero World Challenge"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "922",
+      "name": "Course 922",
+      "events": 1,
+      "event_names": [
+        "PGA TOUR Q-School presented by Korn Ferry"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "927",
+      "name": "Course 927",
+      "events": 1,
+      "event_names": [
+        "PGA TOUR Q-School presented by Korn Ferry"
+      ],
+      "setup_count": 72
+    },
+    {
+      "course_id": "920",
+      "name": "Course 920",
+      "events": 1,
+      "event_names": [
+        "Grant Thornton Invitational"
+      ],
+      "setup_count": 54
+    }
+  ],
+  "note": "Course names not supplied; IDs are source-native. No name mapping inferred."
+}
