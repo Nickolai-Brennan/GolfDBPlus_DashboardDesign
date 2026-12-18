@@ -1,0 +1,27 @@
+site_name: GolfDB+ Resources
+site_dir: site
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - search.suggest
+plugins:
+  - search
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+nav:
+  - Home: resources-index.md
+  - Mathematics:
+      - Algebra: mathematics/algebra/index.md
+      - Statistics: mathematics/statistics/index.md
+      - Analytics: mathematics/analytics/index.md
+      - Calculus: mathematics/calculus/index.md
+  - Formula dictionary: generated/formulas/index.md
+  - Metric dictionary: generated/metrics/index.md
