@@ -15,3 +15,6 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}
 
 /* Club-specific stacked comparison workspaces. */
 .gdb-swing-club{padding:28px 0;border-top:1px solid var(--rule,#b8b4c4)}.gdb-swing-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gdb-swing-chart{padding:16px;border:1px solid var(--rule,#b8b4c4);min-height:210px}@media(max-width:760px){.gdb-swing-charts{grid-template-columns:1fr}}
+
+/* Main dashboard season overview */
+.gdb-season-header{padding:24px 0 32px;border-bottom:1px solid var(--rule,var(--golf-border));margin-bottom:32px}.gdb-season-top,.gdb-season-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.gdb-season-year{font-size:clamp(48px,8vw,96px);letter-spacing:-.075em;line-height:1;margin:8px 0 20px}.gdb-season-select{display:grid;gap:6px;font-size:12px}.gdb-season-select select{padding:12px 18px;background:var(--paper-raised,#fff);color:var(--ink,#111);border:1px solid var(--rule,#bbb)}.gdb-season-summary{font-size:14px;margin-bottom:10px}.gdb-season-progress{width:100%;height:14px;accent-color:var(--golf-accent)}
