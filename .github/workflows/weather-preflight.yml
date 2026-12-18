@@ -21,5 +21,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m venv "$RUNNER_TEMP/weather-venv"
-      - run: "$RUNNER_TEMP/weather-venv/bin/pip" install -r weather/requirements.txt
-      - run: "$RUNNER_TEMP/weather-venv/bin/python" -m pytest weather/test_integration.py -v
+      - run: "$RUNNER_TEMP/weather-venv/bin/pip" install -r models/weather/requirements.txt
+      - run: "$RUNNER_TEMP/weather-venv/bin/python" -m pytest models/weather/test_integration.py -v
