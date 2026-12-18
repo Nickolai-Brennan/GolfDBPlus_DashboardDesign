@@ -1,0 +1,25 @@
+name: Weather production preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: [self-hosted, golfdb-weather]
+    environment: weather-staging
+    timeout-minutes: 15
+    env:
+      OPEN_METEO_ARCHIVE_URL: ${{ vars.OPEN_METEO_ARCHIVE_URL }}
+      SONY_COORDINATE_VERIFIED: ${{ vars.SONY_COORDINATE_VERIFIED }}
+      SONY_LATITUDE: ${{ vars.SONY_LATITUDE }}
+      SONY_LONGITUDE: ${{ vars.SONY_LONGITUDE }}
+      MINIO_ENDPOINT: ${{ vars.MINIO_ENDPOINT }}
+      MINIO_TEST_BUCKET: ${{ vars.MINIO_TEST_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.MINIO_ACCESS_KEY }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.MINIO_SECRET_KEY }}
+      AWS_DEFAULT_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m venv "$RUNNER_TEMP/weather-venv"
+      - run: "$RUNNER_TEMP/weather-venv/bin/pip" install -r weather/requirements.txt
+      - run: "$RUNNER_TEMP/weather-venv/bin/python" -m pytest weather/test_integration.py -v
