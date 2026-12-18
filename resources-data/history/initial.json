@@ -1,0 +1,4122 @@
+{
+  "ALG-001": {
+    "1.0.0": {
+      "id": "ALG-001",
+      "version": "1.0.0",
+      "title": "Linear equation",
+      "formula": "ax+b=c ⇒ x=(c−b)/a",
+      "definition": "a ≠ 0; x unknown, a slope, b intercept.",
+      "example": "A golfer needs 280 total yards with 25 yards roll: carry = 280−25 = 255 yd.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          2,
+          3,
+          9
+        ],
+        "expression": "(c-b)/a",
+        "expected": 3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ALG-002": {
+    "1.0.0": {
+      "id": "ALG-002",
+      "version": "1.0.0",
+      "title": "Weighted mean",
+      "formula": "Σwᵢxᵢ / Σwᵢ",
+      "definition": "Nonnegative weights, positive total weight.",
+      "example": "Rating 90 at weight .6 and 80 at .4 gives 86.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "x1",
+          "w1",
+          "x2",
+          "w2"
+        ],
+        "values": [
+          90,
+          0.6,
+          80,
+          0.4
+        ],
+        "expression": "(x1*w1+x2*w2)/(w1+w2)",
+        "expected": 86,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ALG-003": {
+    "1.0.0": {
+      "id": "ALG-003",
+      "version": "1.0.0",
+      "title": "Percentage change",
+      "formula": "100(new−old)/old",
+      "definition": "Old must be nonzero; distinguish percentage points.",
+      "example": "Carry 250→260 yd: +4%.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "old",
+          "current"
+        ],
+        "values": [
+          250,
+          260
+        ],
+        "expression": "100*(current-old)/old",
+        "expected": 4,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ALG-004": {
+    "1.0.0": {
+      "id": "ALG-004",
+      "version": "1.0.0",
+      "title": "Min–max scaling",
+      "formula": "100(x−min)/(max−min)",
+      "definition": "Fixed reference bounds; nonzero range; clipping optional.",
+      "example": "Score 280 within 200–300 gives 80.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "x",
+          "lo",
+          "hi"
+        ],
+        "values": [
+          280,
+          200,
+          300
+        ],
+        "expression": "100*(x-lo)/(hi-lo)",
+        "expected": 80,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ALG-005": {
+    "1.0.0": {
+      "id": "ALG-005",
+      "version": "1.0.0",
+      "title": "Logarithm",
+      "formula": "log_b(x)=y ⇔ bʸ=x",
+      "definition": "x>0, b>0, b≠1.",
+      "example": "Followers 10,000→100,000: log10 increases 4→5.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "x",
+          "b"
+        ],
+        "values": [
+          10000,
+          10
+        ],
+        "expression": "ln(x)/ln(b)",
+        "expected": 4,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ALG-006": {
+    "1.0.0": {
+      "id": "ALG-006",
+      "version": "1.0.0",
+      "title": "Quadratic",
+      "formula": "x=(−b±√(b²−4ac))/(2a)",
+      "definition": "a≠0; real roots require nonnegative discriminant.",
+      "example": "Idealized height −5t²+20t=0: landing at 4 s.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          -5,
+          20,
+          0
+        ],
+        "expression": "(-b-sqrt(b*b-4*a*c))/(2*a)",
+        "expected": 4,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ALG-007": {
+    "1.0.0": {
+      "id": "ALG-007",
+      "version": "1.0.0",
+      "title": "Compound growth",
+      "formula": "V=V₀(1+r)ⁿ",
+      "definition": "r≥−1; constant period rate.",
+      "example": "1000 followers at 10% for two periods: 1210.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "v",
+          "r",
+          "n"
+        ],
+        "values": [
+          1000,
+          0.1,
+          2
+        ],
+        "expression": "v*pow(1+r,n)",
+        "expected": 1210,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ALG-008": {
+    "1.0.0": {
+      "id": "ALG-008",
+      "version": "1.0.0",
+      "title": "Ratio",
+      "formula": "r=a/b",
+      "definition": "b≠0.",
+      "example": "12 birdies / 4 rounds = 3 per round.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "event-prestige"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b"
+        ],
+        "values": [
+          12,
+          4
+        ],
+        "expression": "a/b",
+        "expected": 3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-001": {
+    "1.0.0": {
+      "id": "STAT-001",
+      "version": "1.0.0",
+      "title": "Arithmetic mean",
+      "formula": "x̄=Σxᵢ/n",
+      "definition": "n>0; use comparable observations.",
+      "example": "Scores 68,70,72 average 70.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          68,
+          70,
+          72
+        ],
+        "expression": "(a+b+c)/3",
+        "expected": 70,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-002": {
+    "1.0.0": {
+      "id": "STAT-002",
+      "version": "1.0.0",
+      "title": "Median",
+      "formula": "Middle ordered value; average middle pair for even n",
+      "definition": "Ignore missing only under documented policy.",
+      "example": "Carry 240,250,300: median 250.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          240,
+          250,
+          300
+        ],
+        "expression": "a+b+c-min(a,b,c)-max(a,b,c)",
+        "expected": 250,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-003": {
+    "1.0.0": {
+      "id": "STAT-003",
+      "version": "1.0.0",
+      "title": "Sample variance",
+      "formula": "s²=Σ(xᵢ−x̄)²/(n−1)",
+      "definition": "n≥2; squared measurement units.",
+      "example": "Scores 68,70,72: variance 4 strokes².",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          68,
+          70,
+          72
+        ],
+        "expression": "((a-b)*(a-b)+(a-c)*(a-c)+(b-c)*(b-c))/6",
+        "expected": 4,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-004": {
+    "1.0.0": {
+      "id": "STAT-004",
+      "version": "1.0.0",
+      "title": "Standard deviation",
+      "formula": "s=√s²",
+      "definition": "Sample variance convention.",
+      "example": "Previous scores: SD 2 strokes.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          68,
+          70,
+          72
+        ],
+        "expression": "sqrt(((a-b)*(a-b)+(a-c)*(a-c)+(b-c)*(b-c))/6)",
+        "expected": 2,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-005": {
+    "1.0.0": {
+      "id": "STAT-005",
+      "version": "1.0.0",
+      "title": "Percentile (linear interpolation)",
+      "formula": "h=(n−1)p; Q=x⌊h⌋+(h−⌊h⌋)(x⌈h⌉−x⌊h⌋)",
+      "definition": "Sorted zero-indexed observations; p∈[0,1].",
+      "example": "100,120,140,160: Q75=145.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "x0",
+          "x1",
+          "f"
+        ],
+        "values": [
+          140,
+          160,
+          0.25
+        ],
+        "expression": "x0+f*(x1-x0)",
+        "expected": 145,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-006": {
+    "1.0.0": {
+      "id": "STAT-006",
+      "version": "1.0.0",
+      "title": "Interquartile range",
+      "formula": "IQR=Q75−Q25",
+      "definition": "Same percentile convention.",
+      "example": "Q75=145, Q25=115: IQR=30 yd.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "q75",
+          "q25"
+        ],
+        "values": [
+          145,
+          115
+        ],
+        "expression": "q75-q25",
+        "expected": 30,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-007": {
+    "1.0.0": {
+      "id": "STAT-007",
+      "version": "1.0.0",
+      "title": "Z-score",
+      "formula": "z=(x−μ)/σ",
+      "definition": "Reference SD positive; fixed cohort.",
+      "example": "Carry 290 vs mean 270, SD 10: z=2.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "x",
+          "mu",
+          "sd"
+        ],
+        "values": [
+          290,
+          270,
+          10
+        ],
+        "expression": "(x-mu)/sd",
+        "expected": 2,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-008": {
+    "1.0.0": {
+      "id": "STAT-008",
+      "version": "1.0.0",
+      "title": "Pearson correlation",
+      "formula": "r=Σ(x−x̄)(y−ȳ)/√[Σ(x−x̄)²Σ(y−ȳ)²]",
+      "definition": "Paired observations; nonzero variance; not causation.",
+      "example": "Pairs (1,2),(2,4),(3,6): r=1.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "cross",
+          "ssx",
+          "ssy"
+        ],
+        "values": [
+          4,
+          2,
+          8
+        ],
+        "expression": "cross/sqrt(ssx*ssy)",
+        "expected": 1,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-009": {
+    "1.0.0": {
+      "id": "STAT-009",
+      "version": "1.0.0",
+      "title": "Standard error",
+      "formula": "SE=s/√n",
+      "definition": "Independent observations or adjusted effective n.",
+      "example": "SD 10 yd, n=100: SE=1 yd.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "sd",
+          "n"
+        ],
+        "values": [
+          10,
+          100
+        ],
+        "expression": "sd/sqrt(n)",
+        "expected": 1,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-010": {
+    "1.0.0": {
+      "id": "STAT-010",
+      "version": "1.0.0",
+      "title": "Confidence interval",
+      "formula": "x̄±t₁₋α/₂,n−1 s/√n",
+      "definition": "Independent approximately normal sample mean; use clustered methods for repeated shots.",
+      "example": "Mean 250, SD 10, n=25: 95% CI ≈245.87–254.13 yd.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "mu",
+          "t",
+          "sd",
+          "n"
+        ],
+        "values": [
+          250,
+          2.0639,
+          10,
+          25
+        ],
+        "expression": "mu-t*sd/sqrt(n)",
+        "expected": 245.8722,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-011": {
+    "1.0.0": {
+      "id": "STAT-011",
+      "version": "1.0.0",
+      "title": "Coefficient of variation",
+      "formula": "CV=s/|x̄|",
+      "definition": "Ratio-scale data; nonzero mean.",
+      "example": "SD 10, mean 250: 4%.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "sd",
+          "mu"
+        ],
+        "values": [
+          10,
+          250
+        ],
+        "expression": "sd/abs(mu)",
+        "expected": 0.04,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-012": {
+    "1.0.0": {
+      "id": "STAT-012",
+      "version": "1.0.0",
+      "title": "Median absolute deviation",
+      "formula": "MAD=median(|x−median(x)|)",
+      "definition": "Robust spread; unscaled.",
+      "example": "240,250,300: MAD=10.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          10,
+          0,
+          50
+        ],
+        "expression": "a+b+c-min(a,b,c)-max(a,b,c)",
+        "expected": 10,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-013": {
+    "1.0.0": {
+      "id": "STAT-013",
+      "version": "1.0.0",
+      "title": "Sample covariance",
+      "formula": "cov=Σ(x−x̄)(y−ȳ)/(n−1)",
+      "definition": "Paired n≥2.",
+      "example": "(1,2),(2,4),(3,6): covariance 2.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "cross",
+          "n"
+        ],
+        "values": [
+          4,
+          3
+        ],
+        "expression": "cross/(n-1)",
+        "expected": 2,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "STAT-014": {
+    "1.0.0": {
+      "id": "STAT-014",
+      "version": "1.0.0",
+      "title": "Wilson interval",
+      "formula": "(p+z²/(2n) ± z√(p(1−p)/n+z²/(4n²)))/(1+z²/n)",
+      "definition": "Independent Bernoulli trials.",
+      "example": "50/100, z=1.96: approximately 40.4–59.6%.",
+      "model": 1,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "range",
+        "player-ratings"
+      ],
+      "workedExample": {
+        "args": [
+          "p",
+          "z",
+          "n"
+        ],
+        "values": [
+          0.5,
+          1.96,
+          100
+        ],
+        "expression": "(p+z*z/(2*n)-z*sqrt(p*(1-p)/n+z*z/(4*n*n)))/(1+z*z/n)",
+        "expected": 0.4038298286,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "PROB-001": {
+    "1.0.0": {
+      "id": "PROB-001",
+      "version": "1.0.0",
+      "title": "Conditional probability",
+      "formula": "P(A|B)=P(A∩B)/P(B)",
+      "definition": "P(B)>0.",
+      "example": "12 birdies in 40 GIR holes: 30%.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "joint",
+          "condition"
+        ],
+        "values": [
+          0.12,
+          0.4
+        ],
+        "expression": "joint/condition",
+        "expected": 0.3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "PROB-002": {
+    "1.0.0": {
+      "id": "PROB-002",
+      "version": "1.0.0",
+      "title": "Expected value",
+      "formula": "E[X]=ΣxP(X=x)",
+      "definition": "Probabilities sum to one.",
+      "example": "Birdie −1 at .3, par 0 at .6, bogey +1 at .1: −0.2 strokes.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "values": [
+          0.3,
+          0.6,
+          0.1
+        ],
+        "expression": "-p1+p3",
+        "expected": -0.2,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "PROB-003": {
+    "1.0.0": {
+      "id": "PROB-003",
+      "version": "1.0.0",
+      "title": "Bayes theorem",
+      "formula": "P(A|B)=P(B|A)P(A)/P(B)",
+      "definition": "Use calibrated probabilities.",
+      "example": "Prior .2, likelihood .8, evidence .4: posterior .4.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "prior",
+          "likelihood",
+          "evidence"
+        ],
+        "values": [
+          0.2,
+          0.8,
+          0.4
+        ],
+        "expression": "prior*likelihood/evidence",
+        "expected": 0.4,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "PROB-004": {
+    "1.0.0": {
+      "id": "PROB-004",
+      "version": "1.0.0",
+      "title": "Binomial probability",
+      "formula": "P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ",
+      "definition": "Independent equal-probability trials.",
+      "example": "Exactly 2 makes in 3 putts at p=.5: .375.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "p"
+        ],
+        "values": [
+          0.5
+        ],
+        "expression": "3*p*p*(1-p)",
+        "expected": 0.375,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "PROB-005": {
+    "1.0.0": {
+      "id": "PROB-005",
+      "version": "1.0.0",
+      "title": "Complement",
+      "formula": "P(not A)=1−P(A)",
+      "definition": "Exhaustive complement.",
+      "example": "Make probability .7: miss .3.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "p"
+        ],
+        "values": [
+          0.7
+        ],
+        "expression": "1-p",
+        "expected": 0.3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "PROB-006": {
+    "1.0.0": {
+      "id": "PROB-006",
+      "version": "1.0.0",
+      "title": "Independent joint probability",
+      "formula": "P(A∩B)=P(A)P(B)",
+      "definition": "Independence required.",
+      "example": "Two independent .5 makes: .25.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "p",
+          "q"
+        ],
+        "values": [
+          0.5,
+          0.5
+        ],
+        "expression": "p*q",
+        "expected": 0.25,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-001": {
+    "1.0.0": {
+      "id": "CALC-001",
+      "version": "1.0.0",
+      "title": "Derivative",
+      "formula": "f′(t)=limₕ→₀ [f(t+h)−f(t)]/h",
+      "definition": "Differentiable function; units output/time.",
+      "example": "x(t)=20t+2t² meters: velocity at 3 s =32 m/s.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "t"
+        ],
+        "values": [
+          20,
+          2,
+          3
+        ],
+        "expression": "a+2*b*t",
+        "expected": 32,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-002": {
+    "1.0.0": {
+      "id": "CALC-002",
+      "version": "1.0.0",
+      "title": "Second derivative",
+      "formula": "a(t)=d²x/dt²",
+      "definition": "Twice differentiable position.",
+      "example": "x(t)=20t+2t²: acceleration 4 m/s².",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "b"
+        ],
+        "values": [
+          2
+        ],
+        "expression": "2*b",
+        "expected": 4,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-003": {
+    "1.0.0": {
+      "id": "CALC-003",
+      "version": "1.0.0",
+      "title": "Definite integral",
+      "formula": "∫ₐᵇ v(t)dt=x(b)−x(a)",
+      "definition": "Signed displacement, not necessarily path length.",
+      "example": "v=10+2t m/s over 0–3 s: 39 m.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "t"
+        ],
+        "values": [
+          10,
+          2,
+          3
+        ],
+        "expression": "a*t+b*t*t/2",
+        "expected": 39,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-004": {
+    "1.0.0": {
+      "id": "CALC-004",
+      "version": "1.0.0",
+      "title": "Chain rule",
+      "formula": "(f∘g)′=f′(g)g′",
+      "definition": "Differentiable functions.",
+      "example": "Height h(t)=(2t+1)²: h′=4(2t+1).",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "t"
+        ],
+        "values": [
+          3
+        ],
+        "expression": "4*(2*t+1)",
+        "expected": 28,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-005": {
+    "1.0.0": {
+      "id": "CALC-005",
+      "version": "1.0.0",
+      "title": "Optimization",
+      "formula": "f′(t)=0; check endpoints and second derivative",
+      "definition": "Stationary points are candidates, not guaranteed maxima.",
+      "example": "h=20t−5t² peaks at t=2 s, height 20 m.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b"
+        ],
+        "values": [
+          20,
+          -5
+        ],
+        "expression": "-a/(2*b)",
+        "expected": 2,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-006": {
+    "1.0.0": {
+      "id": "CALC-006",
+      "version": "1.0.0",
+      "title": "Arc length",
+      "formula": "L=∫√(x′²+y′²+z′²)dt",
+      "definition": "Common spatial units and verified axes.",
+      "example": "Straight path r(t)=(3t,4t,0), 0≤t≤2: length 10 m.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "vx",
+          "vy",
+          "vz",
+          "t"
+        ],
+        "values": [
+          3,
+          4,
+          0,
+          2
+        ],
+        "expression": "sqrt(vx*vx+vy*vy+vz*vz)*t",
+        "expected": 10,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-007": {
+    "1.0.0": {
+      "id": "CALC-007",
+      "version": "1.0.0",
+      "title": "Partial derivative",
+      "formula": "∂f/∂x",
+      "definition": "Hold other variables fixed.",
+      "example": "f(x,y)=x²+3y: ∂f/∂x=2x.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "x"
+        ],
+        "values": [
+          3
+        ],
+        "expression": "2*x",
+        "expected": 6,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "CALC-008": {
+    "1.0.0": {
+      "id": "CALC-008",
+      "version": "1.0.0",
+      "title": "Trapezoidal integration",
+      "formula": "A≈Σ Δt(vᵢ+vᵢ₊₁)/2",
+      "definition": "Ordered timestamps; approximate integral.",
+      "example": "Velocity 10→14 over 2 s: 24 m.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map"
+      ],
+      "workedExample": {
+        "args": [
+          "v0",
+          "v1",
+          "dt"
+        ],
+        "values": [
+          10,
+          14,
+          2
+        ],
+        "expression": "(v0+v1)*dt/2",
+        "expected": 24,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "LA-001": {
+    "1.0.0": {
+      "id": "LA-001",
+      "version": "1.0.0",
+      "title": "Euclidean distance",
+      "formula": "d=√[(x₂−x₁)²+(y₂−y₁)²]",
+      "definition": "Same coordinate frame and units.",
+      "example": "Offsets 30 and 40 ft: 50 ft.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "dx",
+          "dy"
+        ],
+        "values": [
+          30,
+          40
+        ],
+        "expression": "sqrt(dx*dx+dy*dy)",
+        "expected": 50,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "LA-002": {
+    "1.0.0": {
+      "id": "LA-002",
+      "version": "1.0.0",
+      "title": "Dot product",
+      "formula": "a·b=Σaᵢbᵢ",
+      "definition": "Equal dimensions.",
+      "example": "(3,4)·(1,0)=3 ft projection.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "values": [
+          3,
+          4,
+          1,
+          0
+        ],
+        "expression": "a*c+b*d",
+        "expected": 3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "LA-003": {
+    "1.0.0": {
+      "id": "LA-003",
+      "version": "1.0.0",
+      "title": "Rotation",
+      "formula": "x′=x cosθ−y sinθ; y′=x sinθ+y cosθ",
+      "definition": "Consistent angle convention; radians in code.",
+      "example": "Rotate (10,0) by 90°: (0,10).",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "x",
+          "y",
+          "theta"
+        ],
+        "values": [
+          10,
+          0,
+          1.5707963267948966
+        ],
+        "expression": "x*sin(theta)+y*cos(theta)",
+        "expected": 10,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "LA-004": {
+    "1.0.0": {
+      "id": "LA-004",
+      "version": "1.0.0",
+      "title": "Covariance matrix",
+      "formula": "S=Σ(xᵢ−x̄)(xᵢ−x̄)ᵀ/(n−1)",
+      "definition": "Paired coordinates, n≥2.",
+      "example": "Points (0,0),(2,2): S=[[2,2],[2,2]].",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "cross",
+          "n"
+        ],
+        "values": [
+          2,
+          2
+        ],
+        "expression": "cross/(n-1)",
+        "expected": 2,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "LA-005": {
+    "1.0.0": {
+      "id": "LA-005",
+      "version": "1.0.0",
+      "title": "Vector magnitude",
+      "formula": "||v||=√Σvᵢ²",
+      "definition": "Common units.",
+      "example": "(3,4,12): magnitude 13.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "x",
+          "y",
+          "z"
+        ],
+        "values": [
+          3,
+          4,
+          12
+        ],
+        "expression": "sqrt(x*x+y*y+z*z)",
+        "expected": 13,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "LA-006": {
+    "1.0.0": {
+      "id": "LA-006",
+      "version": "1.0.0",
+      "title": "Angle between vectors",
+      "formula": "θ=acos(a·b/(||a||||b||))",
+      "definition": "Nonzero vectors.",
+      "example": "(1,0),(0,1): 90°.",
+      "model": 6,
+      "status": "educational",
+      "models": [
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "dot",
+          "na",
+          "nb"
+        ],
+        "values": [
+          0,
+          1,
+          1
+        ],
+        "expression": "acos(dot/(na*nb))",
+        "expected": 1.5707963267948966,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-001": {
+    "1.0.0": {
+      "id": "ANLY-001",
+      "version": "1.0.0",
+      "title": "Rolling mean",
+      "formula": "MAₜ=Σⱼ₌₀ᵏ⁻¹xₜ₋ⱼ/k",
+      "definition": "Chronological window; avoid future data.",
+      "example": "Last three rounds 68,70,69: 69.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "values": [
+          68,
+          70,
+          69
+        ],
+        "expression": "(a+b+c)/3",
+        "expected": 69,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-002": {
+    "1.0.0": {
+      "id": "ANLY-002",
+      "version": "1.0.0",
+      "title": "Weighted rate",
+      "formula": "Σsuccesses/Σeligible attempts",
+      "definition": "Never average percentages without denominator weights.",
+      "example": "9/10 and 1/2: 10/12=83.33%.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "s1",
+          "n1",
+          "s2",
+          "n2"
+        ],
+        "values": [
+          9,
+          10,
+          1,
+          2
+        ],
+        "expression": "(s1+s2)/(n1+n2)",
+        "expected": 0.8333333333333333,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-003": {
+    "1.0.0": {
+      "id": "ANLY-003",
+      "version": "1.0.0",
+      "title": "Linear regression",
+      "formula": "ŷ=β₀+β₁x; β₁=Cov(x,y)/Var(x)",
+      "definition": "Fit training data only; variance positive.",
+      "example": "Illustrative ŷ=75−.02x at x=300: 69.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "b0",
+          "b1",
+          "x"
+        ],
+        "values": [
+          75,
+          -0.02,
+          300
+        ],
+        "expression": "b0+b1*x",
+        "expected": 69,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-004": {
+    "1.0.0": {
+      "id": "ANLY-004",
+      "version": "1.0.0",
+      "title": "RMSE",
+      "formula": "√[Σ(y−ŷ)²/n]",
+      "definition": "Same units as target; held-out predictions.",
+      "example": "Errors −1,2: RMSE≈1.58.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "e1",
+          "e2"
+        ],
+        "values": [
+          -1,
+          2
+        ],
+        "expression": "sqrt((e1*e1+e2*e2)/2)",
+        "expected": 1.5811388300841898,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-005": {
+    "1.0.0": {
+      "id": "ANLY-005",
+      "version": "1.0.0",
+      "title": "MAE",
+      "formula": "Σ|y−ŷ|/n",
+      "definition": "Held-out paired observations.",
+      "example": "Errors −1,2: MAE=1.5.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "e1",
+          "e2"
+        ],
+        "values": [
+          -1,
+          2
+        ],
+        "expression": "(abs(e1)+abs(e2))/2",
+        "expected": 1.5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-006": {
+    "1.0.0": {
+      "id": "ANLY-006",
+      "version": "1.0.0",
+      "title": "Brier score",
+      "formula": "Σ(p−y)²/n",
+      "definition": "Binary outcomes; p∈[0,1].",
+      "example": "Predictions .8,.3; outcomes 1,0: .065.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "p",
+          "q"
+        ],
+        "values": [
+          0.8,
+          0.3
+        ],
+        "expression": "((p-1)*(p-1)+q*q)/2",
+        "expected": 0.065,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-007": {
+    "1.0.0": {
+      "id": "ANLY-007",
+      "version": "1.0.0",
+      "title": "Interval coverage",
+      "formula": "Σ1[Lᵢ≤yᵢ≤Uᵢ]/n",
+      "definition": "Evaluate on independent outcomes.",
+      "example": "80 of 100 actual results inside interval: 80%.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "covered",
+          "n"
+        ],
+        "values": [
+          80,
+          100
+        ],
+        "expression": "covered/n",
+        "expected": 0.8,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-008": {
+    "1.0.0": {
+      "id": "ANLY-008",
+      "version": "1.0.0",
+      "title": "Exponential moving average",
+      "formula": "EMAₜ=αxₜ+(1−α)EMAₜ₋₁",
+      "definition": "0<α≤1; initialize explicitly.",
+      "example": "Prior 70, new 68, α=.5: 69.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "prior",
+          "x",
+          "alpha"
+        ],
+        "values": [
+          70,
+          68,
+          0.5
+        ],
+        "expression": "alpha*x+(1-alpha)*prior",
+        "expected": 69,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-009": {
+    "1.0.0": {
+      "id": "ANLY-009",
+      "version": "1.0.0",
+      "title": "Field-relative score",
+      "formula": "Δ=field mean−player score",
+      "definition": "Same round/course cohort.",
+      "example": "Field 72, player 69: +3 strokes.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "field",
+          "player"
+        ],
+        "values": [
+          72,
+          69
+        ],
+        "expression": "field-player",
+        "expected": 3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ANLY-010": {
+    "1.0.0": {
+      "id": "ANLY-010",
+      "version": "1.0.0",
+      "title": "Bias",
+      "formula": "mean(ŷ−y)",
+      "definition": "Signed prediction error.",
+      "example": "Errors +2,−1: +0.5.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "event-forecast",
+        "prospects"
+      ],
+      "workedExample": {
+        "args": [
+          "e1",
+          "e2"
+        ],
+        "values": [
+          2,
+          -1
+        ],
+        "expression": "(e1+e2)/2",
+        "expected": 0.5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-001": {
+    "1.0.0": {
+      "id": "GOLF-001",
+      "version": "1.0.0",
+      "title": "Fairways in regulation",
+      "formula": "100×fairways hit/eligible tee shots",
+      "definition": "Exclude par 3; define eligibility and penalties.",
+      "example": "10/14=71.43%.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "hits",
+          "n"
+        ],
+        "values": [
+          10,
+          14
+        ],
+        "expression": "100*hits/n",
+        "expected": 71.42857142857143,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-002": {
+    "1.0.0": {
+      "id": "GOLF-002",
+      "version": "1.0.0",
+      "title": "Greens in regulation",
+      "formula": "100×GIR holes/eligible holes",
+      "definition": "Green reached in par−2 strokes or fewer, including holed outcomes under adopted rules.",
+      "example": "12/18=66.67%.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "hits",
+          "n"
+        ],
+        "values": [
+          12,
+          18
+        ],
+        "expression": "100*hits/n",
+        "expected": 66.66666666666667,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-003": {
+    "1.0.0": {
+      "id": "GOLF-003",
+      "version": "1.0.0",
+      "title": "Scrambling",
+      "formula": "100×par-or-better after missed GIR/missed GIR",
+      "definition": "Completed eligible holes.",
+      "example": "4/6=66.67%.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "hits",
+          "n"
+        ],
+        "values": [
+          4,
+          6
+        ],
+        "expression": "100*hits/n",
+        "expected": 66.66666666666667,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-004": {
+    "1.0.0": {
+      "id": "GOLF-004",
+      "version": "1.0.0",
+      "title": "Scoring average",
+      "formula": "Σround strokes/completed rounds",
+      "definition": "Raw, not field-adjusted.",
+      "example": "68+70+69+71 over 4 =69.5.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "total",
+          "n"
+        ],
+        "values": [
+          278,
+          4
+        ],
+        "expression": "total/n",
+        "expected": 69.5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-005": {
+    "1.0.0": {
+      "id": "GOLF-005",
+      "version": "1.0.0",
+      "title": "Strokes gained",
+      "formula": "E(start)−1−E(end)",
+      "definition": "Versioned lie/distance baseline; holed E=0; account for penalties.",
+      "example": "Expected 3.8→2.5 after one stroke: +0.3.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "start",
+          "finish"
+        ],
+        "values": [
+          3.8,
+          2.5
+        ],
+        "expression": "start-1-finish",
+        "expected": 0.3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-006": {
+    "1.0.0": {
+      "id": "GOLF-006",
+      "version": "1.0.0",
+      "title": "Smash factor",
+      "formula": "ball speed/club speed",
+      "definition": "Same speed units; positive club speed.",
+      "example": "180/120=1.50.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "ball",
+          "club"
+        ],
+        "values": [
+          180,
+          120
+        ],
+        "expression": "ball/club",
+        "expected": 1.5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-007": {
+    "1.0.0": {
+      "id": "GOLF-007",
+      "version": "1.0.0",
+      "title": "Proximity",
+      "formula": "Σremaining distance/n",
+      "definition": "Define eligible shots and units; include holed as zero when eligible.",
+      "example": "10,20,30 ft: 20 ft.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "total",
+          "n"
+        ],
+        "values": [
+          60,
+          3
+        ],
+        "expression": "total/n",
+        "expected": 20,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-008": {
+    "1.0.0": {
+      "id": "GOLF-008",
+      "version": "1.0.0",
+      "title": "Birdie or better rate",
+      "formula": "100×birdie-or-better holes/completed holes",
+      "definition": "Completed holes only.",
+      "example": "5/18: 27.78%.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "hits",
+          "n"
+        ],
+        "values": [
+          5,
+          18
+        ],
+        "expression": "100*hits/n",
+        "expected": 27.77777777777778,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-009": {
+    "1.0.0": {
+      "id": "GOLF-009",
+      "version": "1.0.0",
+      "title": "Score to par",
+      "formula": "Σ(strokes−par)",
+      "definition": "Include applicable penalties.",
+      "example": "72 strokes on par 70: +2.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "strokes",
+          "par"
+        ],
+        "values": [
+          72,
+          70
+        ],
+        "expression": "strokes-par",
+        "expected": 2,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GOLF-010": {
+    "1.0.0": {
+      "id": "GOLF-010",
+      "version": "1.0.0",
+      "title": "Putting make rate",
+      "formula": "100×makes/eligible putts",
+      "definition": "Same distance band and lie.",
+      "example": "8/20: 40%.",
+      "model": 0,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "hits",
+          "n"
+        ],
+        "values": [
+          8,
+          20
+        ],
+        "expression": "100*hits/n",
+        "expected": 40,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-001": {
+    "1.0.0": {
+      "id": "GDB-001",
+      "version": "1.0.0",
+      "title": "Caddy Zone points",
+      "formula": "2G+0.5Y−2H",
+      "definition": "Project scoring components; G,Y,H mutually exclusive per shot; mishit rules still require formalization.",
+      "example": "3 green,2 yellow,1 hazard: 5 points.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "green",
+          "yellow",
+          "hazard"
+        ],
+        "values": [
+          3,
+          2,
+          1
+        ],
+        "expression": "2*green+.5*yellow-2*hazard",
+        "expected": 5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-002": {
+    "1.0.0": {
+      "id": "GDB-002",
+      "version": "1.0.0",
+      "title": "Player rating (proposed)",
+      "formula": "R=Σwᵢrᵢ; Σwᵢ=1",
+      "definition": "Ratings 0–100; weights not calibrated.",
+      "example": "Power 90 (.4), accuracy 80 (.6): 84.",
+      "model": 8,
+      "status": "proposed",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "w"
+        ],
+        "values": [
+          90,
+          80,
+          0.4
+        ],
+        "expression": "a*w+b*(1-w)",
+        "expected": 84,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-003": {
+    "1.0.0": {
+      "id": "GDB-003",
+      "version": "1.0.0",
+      "title": "Course difficulty (proposed)",
+      "formula": "D=100Σwᵢdᵢ",
+      "definition": "Normalized difficulty inputs 0–1; weights sum to one.",
+      "example": "Scoring .7 (.6), hazards .5 (.4): 62.",
+      "model": 8,
+      "status": "proposed",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "w"
+        ],
+        "values": [
+          0.7,
+          0.5,
+          0.6
+        ],
+        "expression": "100*(a*w+b*(1-w))",
+        "expected": 62,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-004": {
+    "1.0.0": {
+      "id": "GDB-004",
+      "version": "1.0.0",
+      "title": "Baseline deviation",
+      "formula": "Δ=x_current−x_baseline",
+      "definition": "Freeze reference period; comparable units and shot contexts.",
+      "example": "Carry 260 vs 250: +10 yd.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "current",
+          "baseline"
+        ],
+        "values": [
+          260,
+          250
+        ],
+        "expression": "current-baseline",
+        "expected": 10,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-005": {
+    "1.0.0": {
+      "id": "GDB-005",
+      "version": "1.0.0",
+      "title": "Event prestige (proposed)",
+      "formula": "P=100Σwᵢpᵢ",
+      "definition": "Normalized field, history, status and purse; weights uncalibrated.",
+      "example": "Field .9 (.5), history .8 (.5): 85.",
+      "model": 8,
+      "status": "proposed",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "a",
+          "b",
+          "w"
+        ],
+        "values": [
+          0.9,
+          0.8,
+          0.5
+        ],
+        "expression": "100*(a*w+b*(1-w))",
+        "expected": 85,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-006": {
+    "1.0.0": {
+      "id": "GDB-006",
+      "version": "1.0.0",
+      "title": "Range carry band",
+      "formula": "b=50⌊carry/50⌋ for carry<300; 300+ otherwise",
+      "definition": "Verified yards, nonnegative; missing unknown; not club identity.",
+      "example": "Carry 218 yd belongs to [200,250).",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "carry"
+        ],
+        "values": [
+          218
+        ],
+        "expression": "min(300,50*floor(carry/50))",
+        "expected": 200,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-007": {
+    "1.0.0": {
+      "id": "GDB-007",
+      "version": "1.0.0",
+      "title": "Mental IQ proxy (proposed)",
+      "formula": "M=100(p−0.5)",
+      "definition": "p is oriented percentile fraction; not psychological assessment.",
+      "example": "p=.8: +30.",
+      "model": 8,
+      "status": "proposed",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "p"
+        ],
+        "values": [
+          0.8
+        ],
+        "expression": "100*(p-.5)",
+        "expected": 30,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "GDB-008": {
+    "1.0.0": {
+      "id": "GDB-008",
+      "version": "1.0.0",
+      "title": "Range-to-course delta",
+      "formula": "Δ=competition mean−practice mean",
+      "definition": "Matched distance bands and units; descriptive only.",
+      "example": "260−255=5 yd.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "player-ratings",
+        "course-difficulty",
+        "event-prestige",
+        "range",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "competition",
+          "practice"
+        ],
+        "values": [
+          260,
+          255
+        ],
+        "expression": "competition-practice",
+        "expected": 5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ML-001": {
+    "1.0.0": {
+      "id": "ML-001",
+      "version": "1.0.0",
+      "title": "Logistic probability",
+      "formula": "p=1/(1+exp(−z))",
+      "definition": "z is fitted linear predictor.",
+      "example": "z=0: .5.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "prospects",
+        "event-forecast"
+      ],
+      "workedExample": {
+        "args": [
+          "z"
+        ],
+        "values": [
+          0
+        ],
+        "expression": "1/(1+exp(-z))",
+        "expected": 0.5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ML-002": {
+    "1.0.0": {
+      "id": "ML-002",
+      "version": "1.0.0",
+      "title": "Precision",
+      "formula": "TP/(TP+FP)",
+      "definition": "Positive predicted count >0.",
+      "example": "8 TP,2 FP: .8.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "prospects",
+        "event-forecast"
+      ],
+      "workedExample": {
+        "args": [
+          "tp",
+          "fp"
+        ],
+        "values": [
+          8,
+          2
+        ],
+        "expression": "tp/(tp+fp)",
+        "expected": 0.8,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ML-003": {
+    "1.0.0": {
+      "id": "ML-003",
+      "version": "1.0.0",
+      "title": "Recall",
+      "formula": "TP/(TP+FN)",
+      "definition": "Actual positives >0.",
+      "example": "8 TP,4 FN: .667.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "prospects",
+        "event-forecast"
+      ],
+      "workedExample": {
+        "args": [
+          "tp",
+          "fn"
+        ],
+        "values": [
+          8,
+          4
+        ],
+        "expression": "tp/(tp+fn)",
+        "expected": 0.6666666666666666,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ML-004": {
+    "1.0.0": {
+      "id": "ML-004",
+      "version": "1.0.0",
+      "title": "F1 score",
+      "formula": "2PR/(P+R)",
+      "definition": "Positive denominator.",
+      "example": "P=.8,R=.667: ≈.727.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "prospects",
+        "event-forecast"
+      ],
+      "workedExample": {
+        "args": [
+          "p",
+          "r"
+        ],
+        "values": [
+          0.8,
+          0.6666666666666666
+        ],
+        "expression": "2*p*r/(p+r)",
+        "expected": 0.7272727272727273,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "ML-005": {
+    "1.0.0": {
+      "id": "ML-005",
+      "version": "1.0.0",
+      "title": "R squared",
+      "formula": "1−SSE/SST",
+      "definition": "Nonconstant targets; can be negative.",
+      "example": "SSE=20,SST=100: .8.",
+      "model": 7,
+      "status": "educational",
+      "models": [
+        "prospects",
+        "event-forecast"
+      ],
+      "workedExample": {
+        "args": [
+          "sse",
+          "sst"
+        ],
+        "values": [
+          20,
+          100
+        ],
+        "expression": "1-sse/sst",
+        "expected": 0.8,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "BASE-001": {
+    "1.0.0": {
+      "id": "BASE-001",
+      "version": "1.0.0",
+      "title": "Baseline sample coverage",
+      "formula": "n_valid/n_eligible",
+      "definition": "Document eligibility and missingness.",
+      "example": "80/100: .8.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "valid",
+          "eligible"
+        ],
+        "values": [
+          80,
+          100
+        ],
+        "expression": "valid/eligible",
+        "expected": 0.8,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "BASE-002": {
+    "1.0.0": {
+      "id": "BASE-002",
+      "version": "1.0.0",
+      "title": "Baseline percentile rank",
+      "formula": "(count below + .5 count equal)/n",
+      "definition": "Midrank convention; fixed cohort.",
+      "example": "2 below,2 equal of 10: .3.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "below",
+          "equal",
+          "n"
+        ],
+        "values": [
+          2,
+          2,
+          10
+        ],
+        "expression": "(below+.5*equal)/n",
+        "expected": 0.3,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "BASE-003": {
+    "1.0.0": {
+      "id": "BASE-003",
+      "version": "1.0.0",
+      "title": "Relative baseline change",
+      "formula": "100(current−baseline)/baseline",
+      "definition": "Nonzero baseline.",
+      "example": "260 vs 250: 4%.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "current",
+          "baseline"
+        ],
+        "values": [
+          260,
+          250
+        ],
+        "expression": "100*(current-baseline)/baseline",
+        "expected": 4,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "BASE-004": {
+    "1.0.0": {
+      "id": "BASE-004",
+      "version": "1.0.0",
+      "title": "Pooled mean",
+      "formula": "Σnᵢμᵢ/Σnᵢ",
+      "definition": "Disjoint cohorts and comparable units.",
+      "example": "10 at 250,20 at 265: 260.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "n1",
+          "m1",
+          "n2",
+          "m2"
+        ],
+        "values": [
+          10,
+          250,
+          20,
+          265
+        ],
+        "expression": "(n1*m1+n2*m2)/(n1+n2)",
+        "expected": 260,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "BASE-005": {
+    "1.0.0": {
+      "id": "BASE-005",
+      "version": "1.0.0",
+      "title": "Expected putt makes",
+      "formula": "Σpᵢ",
+      "definition": "Calibrated per-attempt probabilities.",
+      "example": ".8+.5+.2=1.5.",
+      "model": 8,
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "p",
+          "q",
+          "r"
+        ],
+        "values": [
+          0.8,
+          0.5,
+          0.2
+        ],
+        "expression": "p+q+r",
+        "expected": 1.5,
+        "scope": "fixed worked example; not a general-purpose estimator"
+      }
+    }
+  },
+  "BASE-006": {
+    "1.0.0": {
+      "id": "BASE-006",
+      "title": "Missing measurement rate",
+      "formula": "1−valid/eligible",
+      "definition": "Positive eligible count; valid between zero and eligible.",
+      "example": "80 valid of 100: 20% missing.",
+      "version": "1.0.0",
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "valid",
+          "eligible"
+        ],
+        "values": [
+          80,
+          100
+        ],
+        "expression": "1-valid/eligible",
+        "expected": 0.2,
+        "scope": "fixed worked example"
+      }
+    }
+  },
+  "BASE-007": {
+    "1.0.0": {
+      "id": "BASE-007",
+      "title": "Baseline standard error",
+      "formula": "sd/√n",
+      "definition": "Independent observations; n positive.",
+      "example": "SD 12 yd, 36 shots: 2 yd.",
+      "version": "1.0.0",
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "sd",
+          "n"
+        ],
+        "values": [
+          12,
+          36
+        ],
+        "expression": "sd/sqrt(n)",
+        "expected": 2,
+        "scope": "fixed worked example"
+      }
+    }
+  },
+  "BASE-008": {
+    "1.0.0": {
+      "id": "BASE-008",
+      "title": "Standardized baseline deviation",
+      "formula": "(current−mean)/sd",
+      "definition": "Positive baseline SD; comparable units.",
+      "example": "280 vs 260, SD 10: 2.",
+      "version": "1.0.0",
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "current",
+          "mu",
+          "sd"
+        ],
+        "values": [
+          280,
+          260,
+          10
+        ],
+        "expression": "(current-mu)/sd",
+        "expected": 2,
+        "scope": "fixed worked example"
+      }
+    }
+  },
+  "BASE-009": {
+    "1.0.0": {
+      "id": "BASE-009",
+      "title": "Baseline range width",
+      "formula": "upper−lower",
+      "definition": "Ordered bounds in same units.",
+      "example": "Upper 280, lower 240: 40 yd.",
+      "version": "1.0.0",
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "upper",
+          "lower"
+        ],
+        "values": [
+          280,
+          240
+        ],
+        "expression": "upper-lower",
+        "expected": 40,
+        "scope": "fixed worked example"
+      }
+    }
+  },
+  "BASE-010": {
+    "1.0.0": {
+      "id": "BASE-010",
+      "title": "Observed to expected ratio",
+      "formula": "observed/expected",
+      "definition": "Positive expected count.",
+      "example": "12 makes vs 10 expected: 1.2.",
+      "version": "1.0.0",
+      "status": "educational",
+      "models": [
+        "range",
+        "swing-map",
+        "caddy-zone"
+      ],
+      "workedExample": {
+        "args": [
+          "observed",
+          "expected"
+        ],
+        "values": [
+          12,
+          10
+        ],
+        "expression": "observed/expected",
+        "expected": 1.2,
+        "scope": "fixed worked example"
+      }
+    }
+  },
+  "TC-001": {
+    "1.0.0": {
+      "id": "TC-001",
+      "version": "1.0.0",
+      "title": "season",
+      "definition": "Archived TOURCAST export field: season.",
+      "definitionType": "reference or observation",
+      "field": "season",
+      "type": "integer",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-002": {
+    "1.0.0": {
+      "id": "TC-002",
+      "version": "1.0.0",
+      "title": "tournament id",
+      "definition": "Archived TOURCAST export field: tournament id.",
+      "definitionType": "reference or observation",
+      "field": "tournament_id",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-003": {
+    "1.0.0": {
+      "id": "TC-003",
+      "version": "1.0.0",
+      "title": "tournament name",
+      "definition": "Archived TOURCAST export field: tournament name.",
+      "definitionType": "reference or observation",
+      "field": "tournament_name",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-004": {
+    "1.0.0": {
+      "id": "TC-004",
+      "version": "1.0.0",
+      "title": "player id",
+      "definition": "Archived TOURCAST export field: player id.",
+      "definitionType": "reference or observation",
+      "field": "player_id",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-005": {
+    "1.0.0": {
+      "id": "TC-005",
+      "version": "1.0.0",
+      "title": "player name",
+      "definition": "Archived TOURCAST export field: player name.",
+      "definitionType": "reference or observation",
+      "field": "player_name",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-006": {
+    "1.0.0": {
+      "id": "TC-006",
+      "version": "1.0.0",
+      "title": "round",
+      "definition": "Archived TOURCAST export field: round.",
+      "definitionType": "reference or observation",
+      "field": "round",
+      "type": "integer",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-007": {
+    "1.0.0": {
+      "id": "TC-007",
+      "version": "1.0.0",
+      "title": "course id",
+      "definition": "Archived TOURCAST export field: course id.",
+      "definitionType": "reference or observation",
+      "field": "course_id",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-008": {
+    "1.0.0": {
+      "id": "TC-008",
+      "version": "1.0.0",
+      "title": "hole",
+      "definition": "Archived TOURCAST export field: hole.",
+      "definitionType": "reference or observation",
+      "field": "hole",
+      "type": "integer",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-009": {
+    "1.0.0": {
+      "id": "TC-009",
+      "version": "1.0.0",
+      "title": "par",
+      "definition": "Archived TOURCAST export field: par.",
+      "definitionType": "reference or observation",
+      "field": "par",
+      "type": "integer",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-010": {
+    "1.0.0": {
+      "id": "TC-010",
+      "version": "1.0.0",
+      "title": "yardage",
+      "definition": "Archived TOURCAST export field: yardage.",
+      "definitionType": "measurement",
+      "field": "yardage",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-011": {
+    "1.0.0": {
+      "id": "TC-011",
+      "version": "1.0.0",
+      "title": "hole score",
+      "definition": "Archived TOURCAST export field: hole score.",
+      "definitionType": "reference or observation",
+      "field": "hole_score",
+      "type": "integer",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-012": {
+    "1.0.0": {
+      "id": "TC-012",
+      "version": "1.0.0",
+      "title": "stroke",
+      "definition": "Archived TOURCAST export field: stroke.",
+      "definitionType": "reference or observation",
+      "field": "stroke",
+      "type": "integer",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-013": {
+    "1.0.0": {
+      "id": "TC-013",
+      "version": "1.0.0",
+      "title": "stroke type",
+      "definition": "Archived TOURCAST export field: stroke type.",
+      "definitionType": "reference or observation",
+      "field": "stroke_type",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-014": {
+    "1.0.0": {
+      "id": "TC-014",
+      "version": "1.0.0",
+      "title": "distance",
+      "definition": "Archived TOURCAST export field: distance.",
+      "definitionType": "measurement",
+      "field": "distance",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-015": {
+    "1.0.0": {
+      "id": "TC-015",
+      "version": "1.0.0",
+      "title": "distance remaining",
+      "definition": "Archived TOURCAST export field: distance remaining.",
+      "definitionType": "measurement",
+      "field": "distance_remaining",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-016": {
+    "1.0.0": {
+      "id": "TC-016",
+      "version": "1.0.0",
+      "title": "from location",
+      "definition": "Archived TOURCAST export field: from location.",
+      "definitionType": "reference or observation",
+      "field": "from_location",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-017": {
+    "1.0.0": {
+      "id": "TC-017",
+      "version": "1.0.0",
+      "title": "to location",
+      "definition": "Archived TOURCAST export field: to location.",
+      "definitionType": "reference or observation",
+      "field": "to_location",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-018": {
+    "1.0.0": {
+      "id": "TC-018",
+      "version": "1.0.0",
+      "title": "from code",
+      "definition": "Archived TOURCAST export field: from code.",
+      "definitionType": "reference or observation",
+      "field": "from_code",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-019": {
+    "1.0.0": {
+      "id": "TC-019",
+      "version": "1.0.0",
+      "title": "to code",
+      "definition": "Archived TOURCAST export field: to code.",
+      "definitionType": "reference or observation",
+      "field": "to_code",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-020": {
+    "1.0.0": {
+      "id": "TC-020",
+      "version": "1.0.0",
+      "title": "final stroke",
+      "definition": "Archived TOURCAST export field: final stroke.",
+      "definitionType": "reference or observation",
+      "field": "final_stroke",
+      "type": "boolean",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-021": {
+    "1.0.0": {
+      "id": "TC-021",
+      "version": "1.0.0",
+      "title": "play by play",
+      "definition": "Archived TOURCAST export field: play by play.",
+      "definitionType": "reference or observation",
+      "field": "play_by_play",
+      "type": "string",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-022": {
+    "1.0.0": {
+      "id": "TC-022",
+      "version": "1.0.0",
+      "title": "from x",
+      "definition": "Archived TOURCAST export field: from x.",
+      "definitionType": "measurement",
+      "field": "from_x",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-023": {
+    "1.0.0": {
+      "id": "TC-023",
+      "version": "1.0.0",
+      "title": "from y",
+      "definition": "Archived TOURCAST export field: from y.",
+      "definitionType": "measurement",
+      "field": "from_y",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-024": {
+    "1.0.0": {
+      "id": "TC-024",
+      "version": "1.0.0",
+      "title": "to x",
+      "definition": "Archived TOURCAST export field: to x.",
+      "definitionType": "measurement",
+      "field": "to_x",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-025": {
+    "1.0.0": {
+      "id": "TC-025",
+      "version": "1.0.0",
+      "title": "to y",
+      "definition": "Archived TOURCAST export field: to y.",
+      "definitionType": "measurement",
+      "field": "to_y",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": null,
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Shot tracking and reconciliation",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-026": {
+    "1.0.0": {
+      "id": "TC-026",
+      "version": "1.0.0",
+      "title": "club speed",
+      "definition": "Archived TOURCAST export field: club speed.",
+      "definitionType": "radar measurement",
+      "field": "club_speed",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.clubSpeed",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-027": {
+    "1.0.0": {
+      "id": "TC-027",
+      "version": "1.0.0",
+      "title": "ball speed",
+      "definition": "Archived TOURCAST export field: ball speed.",
+      "definitionType": "radar measurement",
+      "field": "ball_speed",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.ballSpeed",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-028": {
+    "1.0.0": {
+      "id": "TC-028",
+      "version": "1.0.0",
+      "title": "smash factor",
+      "definition": "Archived TOURCAST export field: smash factor.",
+      "definitionType": "radar measurement",
+      "field": "smash_factor",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.smashFactor",
+      "unit": "dimensionless",
+      "unitStatus": "ratio",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": [
+        "GOLF-006"
+      ]
+    }
+  },
+  "TC-029": {
+    "1.0.0": {
+      "id": "TC-029",
+      "version": "1.0.0",
+      "title": "spin rate",
+      "definition": "Archived TOURCAST export field: spin rate.",
+      "definitionType": "radar measurement",
+      "field": "spin_rate",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.launchSpin",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-030": {
+    "1.0.0": {
+      "id": "TC-030",
+      "version": "1.0.0",
+      "title": "spin axis",
+      "definition": "Archived TOURCAST export field: spin axis.",
+      "definitionType": "radar measurement",
+      "field": "spin_axis",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.spinAxis",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-031": {
+    "1.0.0": {
+      "id": "TC-031",
+      "version": "1.0.0",
+      "title": "launch angle",
+      "definition": "Archived TOURCAST export field: launch angle.",
+      "definitionType": "radar measurement",
+      "field": "launch_angle",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.verticalLaunchAngle",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-032": {
+    "1.0.0": {
+      "id": "TC-032",
+      "version": "1.0.0",
+      "title": "launch direction",
+      "definition": "Archived TOURCAST export field: launch direction.",
+      "definitionType": "radar measurement",
+      "field": "launch_direction",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.horizontalLaunchAngle",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-033": {
+    "1.0.0": {
+      "id": "TC-033",
+      "version": "1.0.0",
+      "title": "apex height",
+      "definition": "Archived TOURCAST export field: apex height.",
+      "definitionType": "radar measurement",
+      "field": "apex_height",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.apexHeight",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-034": {
+    "1.0.0": {
+      "id": "TC-034",
+      "version": "1.0.0",
+      "title": "apex range",
+      "definition": "Archived TOURCAST export field: apex range.",
+      "definitionType": "radar measurement",
+      "field": "apex_range",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.apexRange",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-035": {
+    "1.0.0": {
+      "id": "TC-035",
+      "version": "1.0.0",
+      "title": "apex side",
+      "definition": "Archived TOURCAST export field: apex side.",
+      "definitionType": "radar measurement",
+      "field": "apex_side",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.apexSide",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "TC-036": {
+    "1.0.0": {
+      "id": "TC-036",
+      "version": "1.0.0",
+      "title": "flight time",
+      "definition": "Archived TOURCAST export field: flight time.",
+      "definitionType": "radar measurement",
+      "field": "flight_time",
+      "type": "number",
+      "grain": "shot record",
+      "source": "2025–2026 shot Parquet export",
+      "sourceAttribute": "radarData.actualFlightTime",
+      "unit": null,
+      "unitStatus": "unverified or not applicable",
+      "nullable": true,
+      "eligibility": "Preserve raw value; analytical eligibility requires stroke type and field-specific validation.",
+      "aggregation": "Not approved until measurement and grain rules are verified.",
+      "usability": "Swing Map and radar coverage auditing",
+      "status": "observed export field",
+      "formulaIds": []
+    }
+  },
+  "SHT-001": {
+    "1.0.0": {
+      "id": "SHT-001",
+      "version": "1.0.0",
+      "title": "Distance gained",
+      "definition": "Starting minus ending distance to pin",
+      "definitionType": "derived",
+      "field": "distance_gained",
+      "type": "number",
+      "grain": "shot",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "yd",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Matched verified distances",
+      "aggregation": "mean",
+      "usability": "Performance analysis at SHT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "SHT-002": {
+    "1.0.0": {
+      "id": "SHT-002",
+      "version": "1.0.0",
+      "title": "Smash factor",
+      "definition": "Ball speed divided by club speed",
+      "definitionType": "derived",
+      "field": "smash_factor",
+      "type": "number",
+      "grain": "shot",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "ratio",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Positive speeds in same units",
+      "aggregation": "mean",
+      "usability": "Performance analysis at SHT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-006"
+      ]
+    }
+  },
+  "SHT-003": {
+    "1.0.0": {
+      "id": "SHT-003",
+      "version": "1.0.0",
+      "title": "Shot strokes gained",
+      "definition": "Expected start minus strokes consumed minus expected end",
+      "definitionType": "derived",
+      "field": "shot_strokes_gained",
+      "type": "number",
+      "grain": "shot",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Verified baseline and penalty accounting",
+      "aggregation": "sum",
+      "usability": "Performance analysis at SHT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-005"
+      ]
+    }
+  },
+  "SHT-004": {
+    "1.0.0": {
+      "id": "SHT-004",
+      "version": "1.0.0",
+      "title": "Lateral displacement",
+      "definition": "End minus start lateral coordinate in aligned frame",
+      "definitionType": "derived",
+      "field": "lateral_displacement",
+      "type": "number",
+      "grain": "shot",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "ft",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Verified coordinate frame",
+      "aggregation": "distribution",
+      "usability": "Performance analysis at SHT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "SHT-005": {
+    "1.0.0": {
+      "id": "SHT-005",
+      "version": "1.0.0",
+      "title": "Proximity",
+      "definition": "Ending distance to pin",
+      "definitionType": "derived",
+      "field": "proximity",
+      "type": "number",
+      "grain": "shot",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "ft",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Eligible approach with verified distance",
+      "aggregation": "mean",
+      "usability": "Performance analysis at SHT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-007"
+      ]
+    }
+  },
+  "HOL-001": {
+    "1.0.0": {
+      "id": "HOL-001",
+      "version": "1.0.0",
+      "title": "Score to par",
+      "definition": "Hole strokes minus par",
+      "definitionType": "derived",
+      "field": "score_to_par",
+      "type": "number",
+      "grain": "hole",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Completed hole",
+      "aggregation": "sum",
+      "usability": "Performance analysis at HOL grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-009"
+      ]
+    }
+  },
+  "HOL-002": {
+    "1.0.0": {
+      "id": "HOL-002",
+      "version": "1.0.0",
+      "title": "Fairway hit",
+      "definition": "Indicator of eligible tee shot finishing on fairway",
+      "definitionType": "derived",
+      "field": "fairway_hit",
+      "type": "number",
+      "grain": "hole",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "indicator",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Completed eligible par 4 or 5",
+      "aggregation": "rate",
+      "usability": "Performance analysis at HOL grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-001"
+      ]
+    }
+  },
+  "HOL-003": {
+    "1.0.0": {
+      "id": "HOL-003",
+      "version": "1.0.0",
+      "title": "Green in regulation",
+      "definition": "Green reached in at most par minus two strokes",
+      "definitionType": "derived",
+      "field": "green_in_regulation",
+      "type": "number",
+      "grain": "hole",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "indicator",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Completed hole with verified stroke sequence",
+      "aggregation": "rate",
+      "usability": "Performance analysis at HOL grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-002"
+      ]
+    }
+  },
+  "HOL-004": {
+    "1.0.0": {
+      "id": "HOL-004",
+      "version": "1.0.0",
+      "title": "Scrambling success",
+      "definition": "Par or better after missing GIR",
+      "definitionType": "derived",
+      "field": "scrambling_success",
+      "type": "number",
+      "grain": "hole",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "indicator",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Completed non-GIR hole",
+      "aggregation": "rate",
+      "usability": "Performance analysis at HOL grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-003"
+      ]
+    }
+  },
+  "HOL-005": {
+    "1.0.0": {
+      "id": "HOL-005",
+      "version": "1.0.0",
+      "title": "Putts",
+      "definition": "Count of official putting strokes",
+      "definitionType": "derived",
+      "field": "putts",
+      "type": "number",
+      "grain": "hole",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "count",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Complete classified strokes",
+      "aggregation": "sum",
+      "usability": "Performance analysis at HOL grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "HOL-006": {
+    "1.0.0": {
+      "id": "HOL-006",
+      "version": "1.0.0",
+      "title": "Birdie or better",
+      "definition": "Score at least one below par",
+      "definitionType": "derived",
+      "field": "birdie_or_better",
+      "type": "number",
+      "grain": "hole",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "indicator",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Completed hole",
+      "aggregation": "rate",
+      "usability": "Performance analysis at HOL grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "RND-001": {
+    "1.0.0": {
+      "id": "RND-001",
+      "version": "1.0.0",
+      "title": "Round score",
+      "definition": "Sum of completed hole scores",
+      "definitionType": "derived",
+      "field": "round_score",
+      "type": "number",
+      "grain": "round",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Complete scheduled round",
+      "aggregation": "sum",
+      "usability": "Performance analysis at RND grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "RND-002": {
+    "1.0.0": {
+      "id": "RND-002",
+      "version": "1.0.0",
+      "title": "Round score to par",
+      "definition": "Sum of hole score minus par",
+      "definitionType": "derived",
+      "field": "round_score_to_par",
+      "type": "number",
+      "grain": "round",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Complete round",
+      "aggregation": "sum",
+      "usability": "Performance analysis at RND grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "RND-003": {
+    "1.0.0": {
+      "id": "RND-003",
+      "version": "1.0.0",
+      "title": "FIR percentage",
+      "definition": "Fairways hit divided by eligible holes times 100",
+      "definitionType": "derived",
+      "field": "fir_percentage",
+      "type": "number",
+      "grain": "round",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "percent",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Positive eligible count",
+      "aggregation": "pooled rate",
+      "usability": "Performance analysis at RND grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-001"
+      ]
+    }
+  },
+  "RND-004": {
+    "1.0.0": {
+      "id": "RND-004",
+      "version": "1.0.0",
+      "title": "GIR percentage",
+      "definition": "GIR holes divided by eligible holes times 100",
+      "definitionType": "derived",
+      "field": "gir_percentage",
+      "type": "number",
+      "grain": "round",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "percent",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Positive eligible count",
+      "aggregation": "pooled rate",
+      "usability": "Performance analysis at RND grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-002"
+      ]
+    }
+  },
+  "RND-005": {
+    "1.0.0": {
+      "id": "RND-005",
+      "version": "1.0.0",
+      "title": "Round strokes gained",
+      "definition": "Sum of eligible shot SG",
+      "definitionType": "derived",
+      "field": "round_strokes_gained",
+      "type": "number",
+      "grain": "round",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Complete baseline coverage",
+      "aggregation": "sum",
+      "usability": "Performance analysis at RND grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-005"
+      ]
+    }
+  },
+  "RND-006": {
+    "1.0.0": {
+      "id": "RND-006",
+      "version": "1.0.0",
+      "title": "Field relative scoring",
+      "definition": "Comparable field mean minus player score",
+      "definitionType": "derived",
+      "field": "field_relative_scoring",
+      "type": "number",
+      "grain": "round",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Matched course and round",
+      "aggregation": "mean",
+      "usability": "Performance analysis at RND grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "ANLY-009"
+      ]
+    }
+  },
+  "EVT-001": {
+    "1.0.0": {
+      "id": "EVT-001",
+      "version": "1.0.0",
+      "title": "Event score",
+      "definition": "Sum of official round scores",
+      "definitionType": "derived",
+      "field": "event_score",
+      "type": "number",
+      "grain": "event",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Verified event result",
+      "aggregation": "sum",
+      "usability": "Performance analysis at EVT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "EVT-002": {
+    "1.0.0": {
+      "id": "EVT-002",
+      "version": "1.0.0",
+      "title": "Event scoring average",
+      "definition": "Total strokes divided by completed rounds",
+      "definitionType": "derived",
+      "field": "event_scoring_average",
+      "type": "number",
+      "grain": "event",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes/round",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Positive completed rounds",
+      "aggregation": "pooled mean",
+      "usability": "Performance analysis at EVT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-004"
+      ]
+    }
+  },
+  "EVT-003": {
+    "1.0.0": {
+      "id": "EVT-003",
+      "version": "1.0.0",
+      "title": "Event strokes gained",
+      "definition": "Sum of eligible round SG",
+      "definitionType": "derived",
+      "field": "event_strokes_gained",
+      "type": "number",
+      "grain": "event",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Complete eligible round coverage",
+      "aggregation": "sum",
+      "usability": "Performance analysis at EVT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-005"
+      ]
+    }
+  },
+  "EVT-004": {
+    "1.0.0": {
+      "id": "EVT-004",
+      "version": "1.0.0",
+      "title": "Position change",
+      "definition": "Starting rank minus ending rank",
+      "definitionType": "derived",
+      "field": "position_change",
+      "type": "number",
+      "grain": "event",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "places",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Comparable official ranking snapshots",
+      "aggregation": "not additive",
+      "usability": "Performance analysis at EVT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "EVT-005": {
+    "1.0.0": {
+      "id": "EVT-005",
+      "version": "1.0.0",
+      "title": "Prize winnings",
+      "definition": "Official awarded prize amount",
+      "definitionType": "derived",
+      "field": "prize_winnings",
+      "type": "number",
+      "grain": "event",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "currency",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Verified result and currency",
+      "aggregation": "sum within currency",
+      "usability": "Performance analysis at EVT grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "SSN-001": {
+    "1.0.0": {
+      "id": "SSN-001",
+      "version": "1.0.0",
+      "title": "Starts",
+      "definition": "Count distinct official event starts",
+      "definitionType": "derived",
+      "field": "starts",
+      "type": "number",
+      "grain": "season",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "count",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Verified participation",
+      "aggregation": "sum",
+      "usability": "Performance analysis at SSN grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "SSN-002": {
+    "1.0.0": {
+      "id": "SSN-002",
+      "version": "1.0.0",
+      "title": "Wins",
+      "definition": "Count official wins",
+      "definitionType": "derived",
+      "field": "wins",
+      "type": "number",
+      "grain": "season",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "count",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Final official results",
+      "aggregation": "sum",
+      "usability": "Performance analysis at SSN grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "SSN-003": {
+    "1.0.0": {
+      "id": "SSN-003",
+      "version": "1.0.0",
+      "title": "Top ten rate",
+      "definition": "Top ten finishes divided by starts",
+      "definitionType": "derived",
+      "field": "top_ten_rate",
+      "type": "number",
+      "grain": "season",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "ratio",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Positive starts; ties included",
+      "aggregation": "pooled rate",
+      "usability": "Performance analysis at SSN grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "SSN-004": {
+    "1.0.0": {
+      "id": "SSN-004",
+      "version": "1.0.0",
+      "title": "Scoring average",
+      "definition": "Total eligible strokes divided by completed rounds",
+      "definitionType": "derived",
+      "field": "scoring_average",
+      "type": "number",
+      "grain": "season",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes/round",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Comparable complete rounds",
+      "aggregation": "pooled mean",
+      "usability": "Performance analysis at SSN grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-004"
+      ]
+    }
+  },
+  "SSN-005": {
+    "1.0.0": {
+      "id": "SSN-005",
+      "version": "1.0.0",
+      "title": "SG per round",
+      "definition": "Total SG divided by eligible rounds",
+      "definitionType": "derived",
+      "field": "sg_per_round",
+      "type": "number",
+      "grain": "season",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes/round",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Complete baseline coverage",
+      "aggregation": "pooled mean",
+      "usability": "Performance analysis at SSN grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "SSN-006": {
+    "1.0.0": {
+      "id": "SSN-006",
+      "version": "1.0.0",
+      "title": "Cut made rate",
+      "definition": "Cuts made divided by cut-eligible starts",
+      "definitionType": "derived",
+      "field": "cut_made_rate",
+      "type": "number",
+      "grain": "season",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "ratio",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Exclude no-cut events",
+      "aggregation": "pooled rate",
+      "usability": "Performance analysis at SSN grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "CAR-001": {
+    "1.0.0": {
+      "id": "CAR-001",
+      "version": "1.0.0",
+      "title": "Career starts",
+      "definition": "Distinct official starts across seasons",
+      "definitionType": "derived",
+      "field": "career_starts",
+      "type": "number",
+      "grain": "career",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "count",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Deduplicated event starts",
+      "aggregation": "sum",
+      "usability": "Performance analysis at CAR grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "CAR-002": {
+    "1.0.0": {
+      "id": "CAR-002",
+      "version": "1.0.0",
+      "title": "Career wins",
+      "definition": "Official wins across seasons",
+      "definitionType": "derived",
+      "field": "career_wins",
+      "type": "number",
+      "grain": "career",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "count",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Verified results",
+      "aggregation": "sum",
+      "usability": "Performance analysis at CAR grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "CAR-003": {
+    "1.0.0": {
+      "id": "CAR-003",
+      "version": "1.0.0",
+      "title": "Career win rate",
+      "definition": "Career wins divided by career starts",
+      "definitionType": "derived",
+      "field": "career_win_rate",
+      "type": "number",
+      "grain": "career",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "ratio",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Positive starts",
+      "aggregation": "pooled rate",
+      "usability": "Performance analysis at CAR grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "CAR-004": {
+    "1.0.0": {
+      "id": "CAR-004",
+      "version": "1.0.0",
+      "title": "Career earnings",
+      "definition": "Official prize amounts across seasons",
+      "definitionType": "derived",
+      "field": "career_earnings",
+      "type": "number",
+      "grain": "career",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "currency",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Same currency or documented conversion",
+      "aggregation": "sum",
+      "usability": "Performance analysis at CAR grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": []
+    }
+  },
+  "CAR-005": {
+    "1.0.0": {
+      "id": "CAR-005",
+      "version": "1.0.0",
+      "title": "Career scoring average",
+      "definition": "Total eligible strokes divided by eligible rounds",
+      "definitionType": "derived",
+      "field": "career_scoring_average",
+      "type": "number",
+      "grain": "career",
+      "source": "Proposed GolfDB+ derived metric",
+      "sourceAttribute": null,
+      "unit": "strokes/round",
+      "unitStatus": "specified output; input units require verification",
+      "nullable": true,
+      "eligibility": "Comparable complete rounds",
+      "aggregation": "pooled mean",
+      "usability": "Performance analysis at CAR grain; unavailable inputs yield null",
+      "status": "proposed",
+      "formulaIds": [
+        "GOLF-004"
+      ]
+    }
+  }
+}
