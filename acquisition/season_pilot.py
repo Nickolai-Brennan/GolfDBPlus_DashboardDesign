@@ -38,7 +38,7 @@ def main():
             row = {"name": name, "status": "failed"}
             report["events"].append(row)
             try:
-                matches = schedule[schedule.tournament_name.map(normalize) == normalize(name)]
+                matches = schedule[schedule.tournament_id.astype(str) == "R2025009"] if name == "Arnold Palmer Invitational" else schedule[schedule.tournament_name.map(normalize) == normalize(name)]
                 if len(matches) != 1:
                     raise ValueError("Schedule identity not unique")
                 event = matches.iloc[0]
@@ -61,10 +61,12 @@ def main():
                 row["status"] = "collected_unverified"
             except Exception as exc:
                 row["error_type"] = type(exc).__name__
+                print(name, "failed:", type(exc).__name__)
     except Exception as exc:
         report["fatal_error_type"] = type(exc).__name__
     finally:
         (OUT / "coverage.json").write_text(json.dumps(report, indent=2, default=str))
+    print(json.dumps(report, indent=2, default=str))
     return 0 if len(report["events"]) == 8 and all(e["status"] == "collected_unverified" for e in report["events"]) else 1
 
 if __name__ == "__main__":
