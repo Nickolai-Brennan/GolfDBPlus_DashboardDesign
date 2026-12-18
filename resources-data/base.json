@@ -146,5 +146,142 @@
       "expected": 1.5,
       "scope": "fixed worked example; not a general-purpose estimator"
     }
+  },
+  {
+    "id": "BASE-006",
+    "title": "Missing measurement rate",
+    "formula": "1−valid/eligible",
+    "definition": "Positive eligible count; valid between zero and eligible.",
+    "example": "80 valid of 100: 20% missing.",
+    "version": "1.0.0",
+    "status": "educational",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ],
+    "workedExample": {
+      "args": [
+        "valid",
+        "eligible"
+      ],
+      "values": [
+        80,
+        100
+      ],
+      "expression": "1-valid/eligible",
+      "expected": 0.2,
+      "scope": "fixed worked example"
+    }
+  },
+  {
+    "id": "BASE-007",
+    "title": "Baseline standard error",
+    "formula": "sd/√n",
+    "definition": "Independent observations; n positive.",
+    "example": "SD 12 yd, 36 shots: 2 yd.",
+    "version": "1.0.0",
+    "status": "educational",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ],
+    "workedExample": {
+      "args": [
+        "sd",
+        "n"
+      ],
+      "values": [
+        12,
+        36
+      ],
+      "expression": "sd/sqrt(n)",
+      "expected": 2,
+      "scope": "fixed worked example"
+    }
+  },
+  {
+    "id": "BASE-008",
+    "title": "Standardized baseline deviation",
+    "formula": "(current−mean)/sd",
+    "definition": "Positive baseline SD; comparable units.",
+    "example": "280 vs 260, SD 10: 2.",
+    "version": "1.0.0",
+    "status": "educational",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ],
+    "workedExample": {
+      "args": [
+        "current",
+        "mu",
+        "sd"
+      ],
+      "values": [
+        280,
+        260,
+        10
+      ],
+      "expression": "(current-mu)/sd",
+      "expected": 2,
+      "scope": "fixed worked example"
+    }
+  },
+  {
+    "id": "BASE-009",
+    "title": "Baseline range width",
+    "formula": "upper−lower",
+    "definition": "Ordered bounds in same units.",
+    "example": "Upper 280, lower 240: 40 yd.",
+    "version": "1.0.0",
+    "status": "educational",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ],
+    "workedExample": {
+      "args": [
+        "upper",
+        "lower"
+      ],
+      "values": [
+        280,
+        240
+      ],
+      "expression": "upper-lower",
+      "expected": 40,
+      "scope": "fixed worked example"
+    }
+  },
+  {
+    "id": "BASE-010",
+    "title": "Observed to expected ratio",
+    "formula": "observed/expected",
+    "definition": "Positive expected count.",
+    "example": "12 makes vs 10 expected: 1.2.",
+    "version": "1.0.0",
+    "status": "educational",
+    "models": [
+      "range",
+      "swing-map",
+      "caddy-zone"
+    ],
+    "workedExample": {
+      "args": [
+        "observed",
+        "expected"
+      ],
+      "values": [
+        12,
+        10
+      ],
+      "expression": "observed/expected",
+      "expected": 1.2,
+      "scope": "fixed worked example"
+    }
   }
 ]
