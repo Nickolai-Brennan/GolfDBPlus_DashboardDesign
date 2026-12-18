@@ -29,6 +29,7 @@ jobs:
       - run: npm run build
       - run: cp -a site dist/handbook
       - run: python scripts/build_release_manifest.py
+      - run: python scripts/verify_release.py
       - run: |
           npm run preview -- --port 3000 --host 127.0.0.1 > /tmp/vite.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://localhost:3000/resources.html && break; sleep 1; done
