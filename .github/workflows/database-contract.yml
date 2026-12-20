@@ -1,0 +1,27 @@
+name: Database API contract
+on:
+  pull_request:
+    paths:
+      - 'contracts/**'
+      - 'tests/database-contract.test.mjs'
+      - 'package.json'
+      - '.github/workflows/database-contract.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'contracts/**'
+      - 'tests/database-contract.test.mjs'
+      - 'package.json'
+      - '.github/workflows/database-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate canonical dashboard response envelope
+        run: npm run test:db-contract
